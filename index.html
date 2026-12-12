@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="特價懶人包入口：選蝦皮、酷澎或 momo，逛每小時更新整理好的特價。" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff5f8" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#22141d" />
+<link rel="icon" href="data:," />
+<title>特價懶人包入口</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- 只載入實際用到的字重，減少字體下載量 -->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #fff5f8;
+  --dot: rgb(255 92 138 / .14);
+  --card: #fff;
+  --ink: #43222f;
+  --muted: #7d5a6a;
+  --line: #ffd9e4;
+  --pink: #ff5c8a;
+  --pink-deep: #d81b60;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #22141d;
+    --dot: rgb(255 143 179 / .10);
+    --card: #2e1c28;
+    --ink: #fdeef4;
+    --muted: #c9a3b4;
+    --line: #4d2c3f;
+    --pink: #ff7aa2;
+    --pink-deep: #ff8fb3;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg) radial-gradient(var(--dot) 1.6px, transparent 1.8px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: "Noto Sans TC", -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+::selection { background: var(--pink); color: #fff; }
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 36px 18px 44px;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Hero ---------- */
+.hero { text-align: center; }
+.bear {
+  width: 104px; height: 104px;
+  filter: drop-shadow(0 4px 0 rgb(216 27 96 / .15));
+}
+h1 {
+  margin: 6px 0 0;
+  font-size: clamp(34px, 8vw, 48px);
+  font-weight: 900;
+  letter-spacing: .02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h1 .hl { color: var(--pink-deep); }
+.lede {
+  margin: 10px auto 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  max-width: 30em;
+  text-wrap: pretty;
+}
+.lede strong { color: var(--pink-deep); }
+.update-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.update-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  background: var(--card);
+  border: 2px dashed var(--line);
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 999px;
+  min-height: 40px;
+}
+.update-pill .dot-live {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--pink);
+  flex: none;
+}
+/* 重新載入按鈕：底色固定深粉，深淺模式白字都夠對比 */
+.reload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 900;
+  letter-spacing: .03em;
+  color: #fff;
+  background: #d81b60;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 999px;
+  min-height: 44px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgb(120 10 55 / .45);
+  -webkit-tap-highlight-color: transparent;
+}
+.reload-btn svg { width: 16px; height: 16px; flex: none; }
+.reload-btn:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+}
+.reload-btn:active { transform: scale(.96); }
+@media (prefers-reduced-motion: no-preference) {
+  .reload-btn { transition: transform .15s ease, background .15s ease; }
+  .reload-btn.is-reloading svg { animation: spin .7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+}
+@media (hover: hover) {
+  .reload-btn:hover { background: #c2185b; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bear { animation: bob 3.2s ease-in-out infinite; transform-origin: 50% 85%; }
+  @keyframes bob { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg) translateY(-3px); } }
+  .update-pill .dot-live { animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.8); } }
+}
+
+/* ---------- 賣場卡片 ----------
+   每張卡只換四個品牌變數，其餘樣式共用；
+   --brand-strong 是白字按鈕/徽章的底色，深淺模式都夠對比。 */
+.doors {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+@media (min-width: 720px) {
+  .doors { grid-template-columns: repeat(3, 1fr); }
+}
+.door {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  background: var(--card);
+  border: 2.5px solid var(--brand-shadow);
+  border-radius: 28px;
+  padding: 30px 20px 24px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 4px 0 var(--brand-shadow), 0 12px 26px var(--brand-glow);
+}
+.door:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}
+.door:active { transform: scale(.985); }
+@media (prefers-reduced-motion: no-preference) {
+  .door { transition: transform .15s ease, border-color .15s ease; }
+}
+@media (hover: hover) {
+  .door:hover { border-color: var(--brand); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .door:hover { transform: translateY(-5px) rotate(-.6deg); }
+  .door:nth-child(even):hover { transform: translateY(-5px) rotate(.6deg); }
+}
+.door .badge {
+  position: absolute;
+  top: -13px; right: 18px;
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: .05em;
+  color: #fff;
+  background: var(--brand-strong);
+  padding: 4px 13px;
+  border-radius: 999px;
+  transform: rotate(3deg);
+  outline: 2px dashed rgb(255 255 255 / .75);
+  outline-offset: -4px;
+}
+.door .mark {
+  width: 76px; height: 76px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  font-family: "Baloo 2", "Noto Sans TC", sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 8px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+.door h2 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: .02em;
+  line-height: 1.2;
+}
+.door h2 .en { font-family: "Baloo 2", sans-serif; font-weight: 800; }
+.door p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  text-wrap: pretty;
+}
+@media (min-width: 720px) {
+  .door p { min-height: 3em; } /* 桌機三卡等高時對齊按鈕 */
+}
+.door .go {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 900;
+  color: #fff;
+  background: var(--brand-strong);
+  padding: 12px 30px;
+  border-radius: 999px;
+  min-height: 48px;
+  box-shadow: 0 3px 0 var(--brand-shadow);
+}
+.door .go svg { width: 17px; height: 17px; flex: none; }
+
+/* 各賣場品牌色（淺色模式） */
+.door-shopee {
+  --brand: #d63a1e; --brand-strong: #d63a1e;
+  --brand-soft: #fdeee9; --brand-shadow: #f6c3b4;
+  --brand-glow: rgb(238 77 45 / .10);
+}
+.door-coupang {
+  --brand: #0a7c90; --brand-strong: #0a7c90;
+  --brand-soft: #e2f4f8; --brand-shadow: #b7e2ec;
+  --brand-glow: rgb(14 155 181 / .10);
+}
+.door-momo {
+  --brand: #d9006c; --brand-strong: #d9006c;
+  --brand-soft: #fde7f1; --brand-shadow: #f4bcd6;
+  --brand-glow: rgb(217 0 108 / .10);
+}
+.door-momo .mark { font-size: 30px; }
+/* 深色模式：品牌字色調亮、底色調深；--brand-strong 維持原色保白字對比 */
+@media (prefers-color-scheme: dark) {
+  .door-shopee { --brand: #ff7a5c; --brand-soft: #3a1d14; --brand-shadow: #472233; }
+  .door-coupang { --brand: #4cc3d9; --brand-soft: #12333b; --brand-shadow: #472233; }
+  .door-momo { --brand: #ff5ca8; --brand-soft: #3d1428; --brand-shadow: #472233; }
+}
+
+
+footer {
+  margin-top: auto;
+  padding-top: 34px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+footer .sparkle { color: var(--pink); }
+</style>
+</head>
+<body>
+<!-- 共用圖示 sprite：箭頭只定義一次，三張卡以 <use> 引用 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12h14M13 6l6 6-6 6"/>
+  </symbol>
+  <symbol id="icon-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.5 12a8.5 8.5 0 1 1-2.5-6.2M20.8 3.8v4.4h-4.4"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <header class="hero">
+    <svg class="bear" viewBox="0 0 100 100" role="img" aria-label="小熊吉祥物" focusable="false">
+      <circle cx="24" cy="26" r="14" fill="#4b3a35"/>
+      <circle cx="76" cy="26" r="14" fill="#4b3a35"/>
+      <circle cx="24" cy="26" r="7" fill="#ffb3c8"/>
+      <circle cx="76" cy="26" r="7" fill="#ffb3c8"/>
+      <circle cx="50" cy="54" r="36" fill="#4b3a35"/>
+      <ellipse cx="50" cy="66" rx="17" ry="13" fill="#f3e2cf"/>
+      <ellipse cx="50" cy="60" rx="6" ry="4.5" fill="#33241f"/>
+      <path d="M50 64 q0 5 -6 5 M50 64 q0 5 6 5" stroke="#33241f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <circle cx="36" cy="50" r="3.6" fill="#fff"/>
+      <circle cx="64" cy="50" r="3.6" fill="#fff"/>
+      <ellipse cx="27" cy="62" rx="6" ry="4" fill="#ff9db8" opacity=".85"/>
+      <ellipse cx="73" cy="62" rx="6" ry="4" fill="#ff9db8" opacity=".85"/>
+      <path d="M22 84 q28 12 56 0 l-3 10 q-25 9 -50 0 z" fill="#37bfa5"/>
+    </svg>
+    <h1>特價<span class="hl">懶人包</span></h1>
+    <p class="lede">不用自己慢慢比，<strong>挑一個賣場</strong>逛整理好的特價。</p>
+    <div class="update-row">
+      <p class="update-pill"><span class="dot-live" aria-hidden="true"></span>商品每小時更新一次</p>
+      <button type="button" class="reload-btn" id="reload-btn" aria-label="重新載入頁面，取得最新特價">
+        <svg aria-hidden="true" focusable="false"><use href="#icon-refresh"/></svg>重新載入
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <nav class="doors" aria-label="選擇賣場">
+      <a class="door door-shopee" href="shopee.html" aria-label="進入蝦皮 Shopee 特價懶人包">
+        <span class="badge" aria-hidden="true">優惠券</span>
+        <span class="mark" aria-hidden="true">蝦</span>
+        <h2>蝦皮 <span class="en">Shopee</span></h2>
+        <p>優惠券＋整點搶購，點下去直接進商品頁，不用再自己找。</p>
+        <span class="go" aria-hidden="true">進去逛<svg><use href="#icon-arrow"/></svg></span>
+      </a>
+
+      <a class="door door-coupang" href="coupang.html" aria-label="進入酷澎 Coupang 特價懶人包">
+        <span class="badge" aria-hidden="true">速配</span>
+        <span class="mark" aria-hidden="true">酷</span>
+        <h2>酷澎 <span class="en">Coupang</span></h2>
+        <p>日用品、3C、洗車露營通通有，分類整理好慢慢挑。</p>
+        <span class="go" aria-hidden="true">進去逛<svg><use href="#icon-arrow"/></svg></span>
+      </a>
+
+      <a class="door door-momo" href="momo.html" aria-label="進入 momo 購物網特價懶人包">
+        <span class="badge" aria-hidden="true">新加入</span>
+        <span class="mark" aria-hidden="true">m</span>
+        <h2><span class="en">momo</span> 購物網</h2>
+        <p>品牌好物特價整理好了，點進去慢慢挑。</p>
+        <span class="go" aria-hidden="true">進去逛<svg><use href="#icon-arrow"/></svg></span>
+      </a>
+    </nav>
+  </main>
+
+  <footer>
+    <span class="sparkle" aria-hidden="true">✦</span> 價格與庫存以賣場頁面為準，下單前記得再確認一次<br>
+    透過連結購買，我會收到一點分潤，不影響你的價格，謝謝支持
+  </footer>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('reload-btn');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    btn.classList.add('is-reloading');
+    btn.disabled = true;
+    window.location.reload();
+  });
+})();
+</script>
+</body>
+</html>

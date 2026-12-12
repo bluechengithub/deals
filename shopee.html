@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>蝦皮特價懶人包｜2026-12-12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+:root{
+--bg:#fff7f2;--card:#ffffff;--ink:#241a16;--muted:#7a6a63;--line:#f0ddd3;
+--brand:#ee4d2d;--brand-soft:#fdeee9;--teal:#0a7d6c;--teal-soft:#e2f2ef;
+--amber-bg:#fff6e0;--amber-ink:#7a5600;--amber-line:#f0dc9e;--chip-bg:#ffffff;
+--warn:#c81e1e;--warn-soft:#fdecec;
+--shadow:0 1px 2px rgba(36,26,22,.05),0 6px 18px rgba(238,77,45,.07);
+}
+@media (prefers-color-scheme: dark){
+:root{--bg:#171210;--card:#221b18;--ink:#f6efeb;--muted:#b3a39b;--line:#3a2d28;
+--brand:#ff6b4a;--brand-soft:#3a1d14;--teal:#3ec9b2;--teal-soft:#12302a;
+--warn:#ff8a75;--warn-soft:#3a1712;--amber-bg:#2b220d;--amber-ink:#f0cd72;--amber-line:#4d3f16;--chip-bg:#221b18;--shadow:none;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.55}
+.num{font-family:"Barlow Semi Condensed","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 48px}
+header{padding:26px 0 4px}
+.dateline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.date-big{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:clamp(42px,9vw,68px);line-height:1}
+.date-big .slash{color:var(--brand)}
+.date-sub{font-weight:900;font-size:18px}
+.tag1212{display:inline-block;background:var(--brand);color:#fff;font-size:13px;font-weight:900;padding:2px 9px;border-radius:999px;vertical-align:2px;margin-right:6px}
+@media (prefers-color-scheme:dark){.tag1212{color:#2a0d04}}
+.updated{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:14px;background:var(--brand);color:#fff;font-weight:900;font-size:16px;padding:12px 16px;border-radius:16px;box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.updated{color:#2a0d04}}
+.updated .dot{width:9px;height:9px;border-radius:999px;background:#fff;flex:none}
+.reload-btn{appearance:none;margin-left:auto;background:rgba(255,255,255,.18);color:inherit;border:1.5px solid currentColor;font:inherit;font-size:13.5px;font-weight:900;padding:6px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.reload-btn:active{transform:scale(.96)}
+.lede{color:var(--muted);margin:12px 0 0;font-size:15px;max-width:46em}
+.lede strong{color:var(--ink)}
+h2.sec{font-size:19px;font-weight:900;margin:30px 0 4px}
+.sec-sub{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.coupons{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media(min-width:640px){.coupons{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.coupons{grid-template-columns:repeat(3,1fr)}}
+.coupon{background:var(--card);border:1.5px dashed var(--brand);border-radius:16px;padding:14px 16px}
+.coupon .big{font-weight:900;font-size:16.5px;color:var(--brand)}
+.coupon .small{color:var(--muted);font-size:13px;margin-top:2px}
+.coupon .kind{display:inline-block;font-size:11.5px;font-weight:900;padding:2px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand);margin-bottom:6px}
+.coupon.vip{border-color:var(--teal)}
+.coupon.vip .big{color:var(--teal)}
+.coupon.vip .kind{background:var(--teal-soft);color:var(--teal)}
+.coupon.coin{border-color:var(--amber-line);background:var(--amber-bg)}
+.coupon.coin .big{color:var(--amber-ink)}
+.coupon.coin .kind{background:var(--card);color:var(--amber-ink)}
+.toolbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:18px -16px 0;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{appearance:none;border:1px solid var(--line);background:var(--chip-bg);color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:38px}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+@media(prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#2a0d04}}
+.toolbar .spacer{flex:1}
+.sortbox{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.sortbox select{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--chip-bg);border:1px solid var(--line);border-radius:999px;padding:6px 10px;min-height:38px}
+.count{color:var(--muted);font-size:13px;margin:14px 2px 10px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;cursor:pointer;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;color:inherit;box-shadow:var(--shadow)}
+.card-link{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.card-link:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-top .right{display:flex;align-items:center;gap:8px}
+.cat{font-size:12.5px;font-weight:900;letter-spacing:.06em;color:var(--muted)}
+.save-badge{font-weight:900;background:var(--brand);color:#fff;font-size:14px;line-height:1;padding:7px 10px;border-radius:999px;white-space:nowrap}
+@media(prefers-color-scheme:dark){.save-badge{color:#2a0d04}}
+.save-badge.none{background:var(--brand-soft);color:var(--muted)}
+.buy-row{position:relative;z-index:2;margin-top:12px;display:flex;align-items:center;gap:10px}
+.muse-buy{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--muted);width:44px;height:44px;min-height:44px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
+.muse-buy svg{width:19px;height:19px;display:block}
+.muse-buy:active{transform:scale(.94)}
+.name{font-size:16.5px;font-weight:700;line-height:1.45;margin:0}
+.market{font-size:13.5px;color:var(--muted);margin:0}
+.market strong{color:var(--ink)}
+.note{font-size:13.5px;color:var(--muted);margin:0;background:var(--bg);border-radius:12px;padding:8px 11px}
+.price-row{margin-top:auto;padding-top:6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:38px;line-height:1;color:var(--brand)}
+.price .cur{font-size:20px;font-weight:600;margin-right:1px}
+.price .from{font-size:18px;font-family:"Noto Sans TC",sans-serif;font-weight:900}
+.price-label{font-size:13px;font-weight:900;color:var(--ink);background:var(--brand-soft);padding:3px 9px;border-radius:999px}
+.cta{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff;font-weight:900;font-size:20px;letter-spacing:.02em;border-radius:16px;padding:18px 12px;min-height:68px;text-decoration:none;box-shadow:0 6px 16px rgba(238,77,45,.28)}
+@media(prefers-color-scheme:dark){.cta{color:#2a0d04}}
+.cta:active{transform:scale(.985)}
+footer{margin-top:28px;color:var(--muted);font-size:13px;line-height:1.7}
+footer .disc{border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;color:var(--ink);font-size:13.5px;background:var(--card)}
+.save-badge.warn{background:var(--warn);color:#fff}
+@media(prefers-color-scheme:dark){.save-badge.warn{color:#2a0d04}}
+.market.warn{color:var(--warn);font-weight:700}
+.flag{display:inline-block;font-size:12px;font-weight:900;padding:3px 9px;border-radius:999px;background:var(--amber-bg);color:var(--amber-ink);border:1px solid var(--amber-line);white-space:nowrap}
+.seller{font-size:13px;color:var(--muted);margin:0}
+.seller strong{color:var(--ink)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="dateline">
+<div class="date-big num">2026<span class="slash">-</span>12<span class="slash">-</span>12</div>
+<div class="date-sub"><span class="tag1212">雙12</span>蝦皮特價懶人包・購物車查價版</div>
+</div>
+<p class="updated"><span class="dot" aria-hidden="true"></span>商品更新時間：2026-12-12 20:06（台北時間）<button type="button" class="reload-btn" id="reloadBtn">重新載入最新版</button></p>
+<p class="lede">本輪以<strong>登入帳號購物車驗價</strong>（19:24–20:03，逐件加入購物車看賣場券自動套用後價、查完移除），共 <strong>25 件、8 大分類</strong>，並與其他通路市價比過。標「<strong>券後價</strong>」是賣場公開券自動套用後價；標「<strong>商品價（未含平台券）</strong>」是賣場券已折 $0、未含 App 平台券。查無市價參考的照實標、不宣稱省額；<strong>比別家貴的紅字警告</strong>並排在最後。公開券與 VIP 券分開標，蝦幣回饋不是折價、另外列、不算進價格。點卡片或下方橘色大按鈕直接進該商品頁；右下角小購物車圖示才是在 Muse 裡購買。</p>
+
+<h2 class="sec">今日公開券（大家可領）</h2>
+<p class="sec-sub">本頁券後價為賣場公開券自動套用後價、未含 App 平台券；平台折價券限 App 結帳，App 結帳可能再折，以結帳頁為準。運費另計。</p>
+<div class="coupons" id="publicCoupons"></div>
+
+<h2 class="sec">VIP 專屬（非一般價格）</h2>
+<p class="sec-sub">只有 VIP 帳號才有，下方商品的一般價格沒有把 VIP 券算進去。</p>
+<div class="coupons" id="vipCoupons"></div>
+
+<h2 class="sec">蝦幣回饋（不是折價）</h2>
+<p class="sec-sub">蝦幣回饋與折價分開標（見各卡），是之後折抵、不是結帳直接扣錢，不從商品價格扣除。</p>
+<div class="coupons" id="coinCoupons"></div>
+
+</header>
+
+<h2 class="sec">全部特價清單</h2>
+<p class="sec-sub">預設依「實際比市價省多少」由高到低排序；查無市價參考排在後面，比別家貴的紅字警告、排最後。</p>
+
+<div class="toolbar" role="group" aria-label="分類篩選">
+<button class="chip" data-cat="all" aria-pressed="true">全部</button>
+<button class="chip" data-cat="beauty" aria-pressed="false">美妝保養</button>
+<button class="chip" data-cat="food" aria-pressed="false">食品飲料</button>
+<button class="chip" data-cat="life" aria-pressed="false">生活日用</button>
+<button class="chip" data-cat="3c" aria-pressed="false">3C家電</button>
+<button class="chip" data-cat="health" aria-pressed="false">保健</button>
+<button class="chip" data-cat="car" aria-pressed="false">汽車用品/洗車</button>
+<button class="chip" data-cat="outdoor" aria-pressed="false">露營戶外</button>
+<button class="chip" data-cat="baby" aria-pressed="false">母嬰寵物</button>
+<span class="spacer"></span>
+<label class="sortbox">排序
+<select id="sort" aria-label="排序方式">
+<option value="save" selected>比市價省最多</option>
+<option value="priceAsc">價格低到高</option>
+<option value="priceDesc">價格高到低</option>
+</select>
+</label>
+</div>
+
+<p class="count" id="count"></p>
+<main class="grid" id="grid"></main>
+
+<footer>
+<div class="disc">分潤揭露：本頁連結為蝦皮分潤連結，透過連結購買我會獲得分潤，你付的價格不變。</div>
+<p>查價日期：2026-12-12，商品更新時間 2026-12-12 20:06（台北時間）。本輪以登入帳號購物車驗價（19:24–20:03，逐件加入購物車看賣場券自動套用後價、查完移除）。標「券後價」者為賣場公開券自動套用後價，未含 App 平台券，App 結帳可能再折、以結帳頁為準；標「商品價（未含平台券）」者賣場券已折 $0。市價參考為其他通路同款或換算價，省多少＝市價參考−蝦皮價；查無市價參考者不標省額，比別家貴者紅字標示。公開券與 VIP 券分開標示，VIP 券未算進一般價格；蝦幣回饋不是直接折價，未從價格扣除。運費另計（一般店取滿 $199／宅配滿 $490 免運，蝦皮直營滿 $99）。價格以商品頁為準，實際價格、庫存、規格與券的適用條件以蝦皮 App／網站頁面及結帳頁為準。</p>
+</footer>
+</div>
+
+<script>
+(function () {
+"use strict";
+if (window.museShopping) return;
+var webHostOpensProducts = false;
+var boundProducts = new WeakMap();
+if (window.parent!== window) {
+window.addEventListener("message", function (event) {
+if (event.source!== window.parent) return;
+var data = event.data;
+if (!data || data.type!== "hatch:space:capabilities" || data.version!== 1) return;
+webHostOpensProducts = Array.isArray(data.capabilities) && data.capabilities.indexOf("open_product")!== -1;
+});
+}
+function iosHandler() {
+var webkit = window.webkit;
+return (webkit && webkit.messageHandlers && webkit.messageHandlers.hatchSpacesShoppingKit) || null;
+}
+function androidBridge() {
+var bridge = window._fwaSpacesShoppingKit;
+return bridge && typeof bridge.openProduct === "function"? bridge: null;
+}
+function canOpenProduct() { return iosHandler()!== null || androidBridge()!== null || webHostOpensProducts;}
+function productJson(product) {
+if (!product || typeof product!== "object") return null;
+if (typeof product.name!== "string" || typeof product.url!== "string") return null;
+if (!/^https?:\/\//i.test(product.url)) return null;
+if (product.image_url!= null && product.image_url!== "" &&
+!(typeof product.image_url === "string" && /^https?:\/\//i.test(product.image_url))) return null;
+var json = JSON.stringify(product);
+return json.length <= 16384? json: null;
+}
+function openProduct(product) {
+var json = productJson(product);
+if (json === null) return Promise.reject(new DOMException("Not a product card", "DataError"));
+var handler = iosHandler();
+if (handler!== null) {
+return Promise.resolve(handler.postMessage({ action: "open_product", product: JSON.parse(json)})).then(function () {});
+}
+var bridge = androidBridge();
+if (bridge!== null) {
+var result;
+try { result = bridge.openProduct(String(window.__fbAndroidBridgeAuthToken || ""), json);}
+catch (error) { result = null;}
+return result === "ok"? Promise.resolve(): Promise.reject(new DOMException("Muse could not open the product", "AbortError"));
+}
+if (webHostOpensProducts) {
+window.parent.postMessage({ type: "hatch:space:open-product", version: 1, product: JSON.parse(json)}, "*");
+return Promise.resolve();
+}
+return Promise.reject(new DOMException("No Muse app can open products here", "NotSupportedError"));
+}
+function bindProduct(element, product) { boundProducts.set(element, product);}
+function boundProductFor(target) {
+for (var node = target; node && node!== document; node = node.parentNode) {
+if (boundProducts.has(node)) return { element: node, product: boundProducts.get(node)};
+}
+return null;
+}
+document.addEventListener("click", function (event) {
+if (event.defaultPrevented || event.button!== 0) return;
+if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+var bound = boundProductFor(event.target);
+if (bound === null ||!canOpenProduct()) return;
+event.preventDefault();
+openProduct(bound.product).catch(function () { window.open(bound.product.url, "_blank", "noopener");});
+});
+Object.defineProperty(window, "museShopping", {
+value: Object.freeze({
+get canOpenProduct() { return canOpenProduct();},
+openProduct: openProduct,
+bindProduct: bindProduct
+})
+});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var CATS={beauty:"美妝保養",food:"食品飲料",life:"生活日用","3c":"3C家電",health:"保健",car:"汽車用品/洗車",outdoor:"露營戶外",baby:"母嬰寵物"};
+/* 資料：2026-12-12 20:06 購物車查價版（19:24–20:03 逐件加入購物車驗價、查完移除）。save=null 查無市價不宣稱省額；save<0 比別家貴、紅字排最後。連結 = product-i + 分潤標籤。 */
+var ITEMS=[
+{"cat": "beauty", "name": "Lancome 蘭蔻超未來肌因賦活露（舊版）100ml", "seller": "未來購物商城", "price": 3479, "label": "券後價", "save": null, "saveText": "查無市價參考", "market": "跨通路查無同款舊版市價，不宣稱省額", "note": "⚠ 這是舊版，下單前先確認。賣場現折 $20（低消 $799 公開券）；劃線 $6,500。免運：店取滿 $199／宅配滿 $490。", "url": "https://shopee.tw/product-i.31453347.822975334?mmp_pid=an_16373950022", "flag": "舊版"},
+{"cat": "beauty", "name": "LANCOME 蘭蔻超極光活粹晶露 250ml 新版平行輸入", "seller": "eslite 誠品", "price": 2830, "label": "券後價", "save": null, "saveText": "查無同規格市價", "market": "市價參考：momo 官方 150ml 約 $2,250（每 ml 約 $15）；250ml 同規格查無，不宣稱最低", "note": "⚠ 平行輸入，非官方通路。賣場現折 $20 公開券；劃線 $5,280。蝦幣約 10–12% 回饋（分開計）。", "url": "https://shopee.tw/product-i.211208801.28666601569?mmp_pid=an_16373950022", "flag": "平行輸入"},
+{"cat": "beauty", "name": "巴黎萊雅青春密碼酵素肌底調理精華 4.0 30ml", "seller": "L'Oréal Paris 官方旗艦店", "price": 699, "label": "商品價（未含平台券）", "save": null, "saveText": "不宣稱最低", "market": "市價參考：定價 $1,249，非跨通路最低宣稱", "note": "賣場 $100 券未自動套用；劃線 $1,249。蝦幣約 15–17% 回饋（分開計）。", "url": "https://shopee.tw/product-i.37004578.25576091776?mmp_pid=an_16373950022"},
+{"cat": "food", "name": "QUAKER 桂格每日滿足蛋白穀脆 250g 莓果派對", "seller": "蝦皮直營", "price": 199, "label": "商品價（未含平台券）", "save": -30, "saveText": "⚠ 比全聯貴 $30", "market": "市價參考：全聯 2 件 $338、平均 $169／包，單包買貴 $30", "note": "劃線 $256。蝦皮直營滿 $99 免運。", "url": "https://shopee.tw/product-i.50662979.43226402219?mmp_pid=an_16373950022", "warn": true},
+{"cat": "food", "name": "QUAKER 桂格活靈芝盒裝 19 瓶入", "seller": "康是美 Cosmed", "price": 841, "label": "商品價（未含平台券）", "save": null, "saveText": "查無市價參考", "market": "同規格跨通路查無市價，不宣稱省額", "note": "劃線 $1,199。規格以商品頁為準。", "url": "https://shopee.tw/product-i.33206500.3600310768?mmp_pid=an_16373950022"},
+{"cat": "food", "name": "萬歲牌機能纖蔬燕麥堅果飲 32g×64 包", "seller": "村長 Channel5（東森嚴選）", "price": 1122, "label": "商品價（未含平台券）", "save": null, "saveText": "查無市價參考", "market": "64 包同規格跨通路查無市價，不宣稱省額", "note": "劃線 $3,840（劃線灌水，勿用折數判斷）。", "url": "https://shopee.tw/product-i.264881560.29259431880?mmp_pid=an_16373950022"},
+{"cat": "life", "name": "Kleenex 舒潔棉柔厚韌三層抽取衛生紙 110 抽x30 包／箱", "seller": "舒潔／可麗舒官方旗艦商城", "price": 589, "label": "商品價（未含平台券）", "save": -20, "saveText": "⚠ 比 momo 貴 $20", "market": "市價參考：momo 約 $569，蝦皮貴 $20", "note": "蝦幣 9% 回饋（低消 $589、最高 100，當日；分開計）。", "url": "https://shopee.tw/product-i.9241878.26004929493?mmp_pid=an_16373950022", "warn": true},
+{"cat": "life", "name": "舒潔平版衛生紙 300 張x48 包／箱", "seller": "愛買", "price": 1046, "label": "券後價", "save": null, "saveText": "不宣稱省額", "market": "市價參考換算約 $1,024–1,104，不宣稱省額", "note": "賣場折 $90（低消 $899、至 12/19 公開券）；劃線 $1,399。", "url": "https://shopee.tw/product-i.19788054.1265300072?mmp_pid=an_16373950022"},
+{"cat": "life", "name": "Vinda 維達 Snoopy 限定版韌式滑感 3 層抽取式衛生紙 110 抽x60 包", "seller": "維達官方旗艦店", "price": 765, "label": "券後價", "save": null, "saveText": "查無市價參考", "market": "同款跨通路查無市價，單位價約 $0.116／抽，不宣稱省額", "note": "賣場現折 $50 公開券（商品頁 $815）。", "url": "https://shopee.tw/product-i.12680234.50261231901?mmp_pid=an_16373950022"},
+{"cat": "3c", "name": "Logitech 羅技 M650 多工靜音無線滑鼠 石墨灰", "seller": "羅技官方旗艦館", "price": 980, "label": "券後價", "save": 60, "saveText": "省約 $10–110", "market": "市價參考 $990–1,090", "note": "賣場現折 $10 公開券。蝦幣 5% 回饋（分開計）。", "url": "https://shopee.tw/product-i.48032592.12767349939?mmp_pid=an_16373950022"},
+{"cat": "3c", "name": "PHILIPS 飛利浦護髮負離子吹風機 BHD518/01 霧藍黑", "seller": "愛買", "price": 1388, "label": "券後價", "save": 200, "saveText": "省約 $200", "market": "市價參考約 $1,588（非跨通路最低宣稱）", "note": "賣場 9 折、最高折 $100 公開券。", "url": "https://shopee.tw/product-i.19788054.20472343793?mmp_pid=an_16373950022"},
+{"cat": "3c", "name": "EarFun Air Pro 3 降噪真無線藍牙耳機 白色（台灣總代理公司貨）", "seller": "台灣總代理賣場", "price": 1799, "label": "商品價（未含平台券）", "save": 200, "saveText": "省約 $200 以上", "market": "市價參考：台灣約 $2,000–2,500", "note": "台灣總代理公司貨。蝦幣 5% 回饋（分開計）。", "url": "https://shopee.tw/product-i.3148349.19974818161?mmp_pid=an_16373950022"},
+{"cat": "health", "name": "善存男性綜合維他命 120 錠", "seller": "屈臣氏 Watsons", "price": 724, "label": "券後價", "save": -78, "saveText": "⚠ 比酷澎貴 $78", "market": "市價參考：酷澎約 $646，蝦皮貴 $78（比 momo 約 $910 便宜）", "note": "賣場現折 $50 公開券；劃線 $910。", "url": "https://shopee.tw/product-i.28944793.14650985834?mmp_pid=an_16373950022", "warn": true},
+{"cat": "health", "name": "善存維他命 C 甜嚼錠 60 錠／單盒", "seller": "杏一", "price": 211, "label": "公開價（未含平台券）", "save": 58, "saveText": "省約 $58", "market": "市價參考：momo 促銷約 $269，公開價省約 $58", "note": "VIP 券後 $181 另標（VIP 折 $30、低消 $31，不算一般價）。蝦幣 10% 回饋（分開計）。", "url": "https://shopee.tw/product-i.41961292.7420934632?mmp_pid=an_16373950022"},
+{"cat": "health", "name": "善存綜合維他命 100+30 錠 成人善存 130 錠", "seller": "蝦皮直營", "price": 713, "label": "商品價（未含平台券）", "save": null, "saveText": "查無市價參考", "market": "同規格跨通路查無市價，單位價約 $5.5／錠，不宣稱省額", "note": "蝦皮直營滿 $99 免運。", "url": "https://shopee.tw/product-i.50662979.27285787675?mmp_pid=an_16373950022"},
+{"cat": "car", "name": "SONAX 旗艦頂級洗車精 2L（贈洗車綿）", "seller": "SONAX 台灣總代理賣場", "price": 358, "label": "券後價", "save": null, "saveText": "查無同款市價", "market": "同款 2L 跨通路查無市價（SONAX 光滑洗車精 1L 參考 $475、非同款），不宣稱同款省額", "note": "賣場 9 折、最高折 $1,500 公開券；贈洗車綿。蝦幣 5% 回饋（分開計）。", "url": "https://shopee.tw/product-i.62348923.2005282717?mmp_pid=an_16373950022"},
+{"cat": "car", "name": "SOFT99 金牌洗車精 C313 750ml", "seller": "補給車站汽車用品", "price": 380, "label": "商品價（未含平台券）", "save": 230, "saveText": "省 $230", "market": "市價參考 $610", "note": "賣場券已折 $0，未含 App 平台券。", "url": "https://shopee.tw/product-i.160289531.2638041945?mmp_pid=an_16373950022"},
+{"cat": "car", "name": "Turtle Wax 美國龜牌超潔淨 3 效洗車精 T597", "seller": "旭益汽車百貨官方直營", "price": 369, "label": "券後價", "save": 201, "saveText": "省 $201", "market": "市價參考：龜牌官網 T597 $570，容量以商品頁為準", "note": "賣場折 $30（低消 $200 公開券）。蝦幣 5% 回饋（分開計）。", "url": "https://shopee.tw/product-i.30775483.704822737?mmp_pid=an_16373950022"},
+{"cat": "outdoor", "name": "LOGOS Tradcanvas 折合椅 LG73173125", "seller": "悠遊戶外商城旗艦店", "price": 2265, "label": "券後價", "save": null, "saveText": "查無市價參考", "market": "台灣跨通路查無同款市價，不宣稱省額", "note": "賣場 9.5 折公開券。蝦幣 10% 回饋（分開計）。", "url": "https://shopee.tw/product-i.3782790.10755909098?mmp_pid=an_16373950022"},
+{"cat": "outdoor", "name": "Naturehike 星月 L04 超輕全鋁月亮椅 JJ015 銀沙灰 M 號", "seller": "Naturehike 台灣官方旗艦館", "price": 1075, "label": "商品價（未含平台券）", "save": null, "saveText": "查無市價參考", "market": "同規格跨通路查無市價，不宣稱省額", "note": "劃線 $1,350；賣場折 $80 券需再消費 $215、未套用。蝦幣 5% 回饋（分開計）。", "url": "https://shopee.tw/product-i.794557748.25589584121?mmp_pid=an_16373950022"},
+{"cat": "outdoor", "name": "AHOYE 伸縮手提式 LED 露營燈", "seller": "蝦皮直營", "price": 238, "label": "商品價（未含平台券）", "save": null, "saveText": "查無市價參考", "market": "同款跨通路查無市價，不宣稱省額", "note": "劃線 $390。蝦皮直營滿 $99 免運。", "url": "https://shopee.tw/product-i.50662979.54011836804?mmp_pid=an_16373950022"},
+{"cat": "baby", "name": "幫寶適極上守護一級幫紙尿褲黏貼型 新 M 162 片／1 箱", "seller": "P&G 官方旗艦店", "price": 1199, "label": "公開價（未含平台券）", "save": null, "saveText": "查無市價參考", "market": "同規格跨通路查無市價，公開單片約 $7.40，不宣稱省額", "note": "VIP 券後 $1,099 另標（VIP 8 折、低消 $500、最高折 $100、至 12/31，不算一般價）。蝦幣 11% 回饋（分開計）。", "url": "https://shopee.tw/product-i.12480951.773074382?mmp_pid=an_16373950022"},
+{"cat": "baby", "name": "滿意寶寶極上呵護寵愛賀禮（S60 片 2 包＋M62 片 1 包）", "seller": "屈臣氏 Watsons", "price": 1179, "label": "券後價", "save": null, "saveText": "查無市價參考", "market": "同組合跨通路查無市價，不宣稱省額", "note": "賣場現折 $120 公開券。", "url": "https://shopee.tw/product-i.28944793.20548139708?mmp_pid=an_16373950022"},
+{"cat": "baby", "name": "希爾思雞肉 1-6 歲室內成貓 1.58 公斤", "seller": "希爾思官方旗艦館", "price": 659, "label": "券後價", "save": null, "saveText": "查無市價參考", "market": "同規格跨通路查無市價，不宣稱省額", "note": "賣場現折 $50 公開券。蝦幣約 10–12% 回饋（分開計）。", "url": "https://shopee.tw/product-i.159259313.6807522347?mmp_pid=an_16373950022"},
+{"cat": "baby", "name": "汪喵星球挑嘴貓無膠主食罐 55g x24 罐 鯖魚雞肉餐", "seller": "蝦皮直營", "price": 859, "label": "商品價（未含平台券）", "save": 171, "saveText": "省約 $171", "market": "市價參考：台灣其他賣家整箱約 $1,030，口味規格以商品頁為準", "note": "直營 12.12 券需領取、未套用。蝦皮直營滿 $99 免運。", "url": "https://shopee.tw/product-i.50662979.55017061216?mmp_pid=an_16373950022"}
+];
+var PUBLIC_COUPONS=[
+{"big": "12/12 限量全站滿 $490 免運", "small": "當日限定，低消 $490"},
+{"big": "平台折價券限 App 結帳", "small": "本頁券後價為賣場公開券自動套用後價、未含 App 平台券；App 結帳可能再折，以結帳頁為準"},
+{"big": "運費另計", "small": "一般店取滿 $199／宅配滿 $490 免運，蝦皮直營滿 $99"}
+];
+var VIP_COUPONS=[
+{"big": "善存維他命 C VIP 券後 $181", "small": "公開價 $211，VIP 折 $30、低消 $31，不算一般價"},
+{"big": "幫寶適 VIP 券後 $1,099", "small": "公開價 $1,199，VIP 8 折、低消 $500、最高折 $100、至 12/31"},
+{"big": "VIP 滿 $49 店到店免運", "small": "VIP 專屬蝦皮店到店免運"}
+];
+var COIN_COUPONS=[
+{"big": "蝦幣回饋見各卡", "small": "與折價分開標，不是直接折價，不算進本頁價格"}
+];
+function fmt(n){return n.toLocaleString("zh-TW");}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function renderCoupons(elId,list,kind,badge){
+var el=document.getElementById(elId),frag=document.createDocumentFragment();
+list.forEach(function(c){
+var d=document.createElement("div");
+d.className="coupon"+(kind?" "+kind:"");
+d.innerHTML='<span class="kind">'+esc(badge)+'</span><div class="big">'+esc(c.big)+'</div><div class="small">'+esc(c.small)+"</div>";
+frag.appendChild(d);
+});
+el.appendChild(frag);
+}
+renderCoupons("publicCoupons",PUBLIC_COUPONS,"","公開券・大家可領");
+renderCoupons("vipCoupons",VIP_COUPONS,"vip","VIP 專屬・非一般價格");
+renderCoupons("coinCoupons",COIN_COUPONS,"coin","蝦幣回饋・不是折價");
+
+document.getElementById("reloadBtn").addEventListener("click",function(){
+this.disabled=true;this.textContent="載入中…";location.reload();
+});
+var grid=document.getElementById("grid"),countEl=document.getElementById("count"),sortSel=document.getElementById("sort");
+var activeCat="all";
+function sorted(list){
+var mode=sortSel.value;
+return list.slice().sort(function(a,b){
+if(mode==="priceAsc")return a.price-b.price;
+if(mode==="priceDesc")return b.price-a.price;
+var ta=a.save===null?1:(a.save<0?2:0),tb=b.save===null?1:(b.save<0?2:0);
+if(ta!==tb)return ta-tb;
+if(ta===1)return a.price-b.price;
+return b.save-a.save;
+});
+}
+function render(){
+var list=sorted(ITEMS.filter(function(it){return activeCat==="all"||it.cat===activeCat;}));
+countEl.textContent="共 "+list.length+" 件・商品更新時間 2026-12-12 20:06（台北時間）";
+if(!list.length){var e=document.createElement("p");e.className="empty";e.textContent="這個分類今天沒有挑到。";grid.replaceChildren(e);return;}
+var frag=document.createDocumentFragment();
+list.forEach(function(it,i){
+var a=document.createElement("article");a.className="card";
+var html='<a class="card-link" href="'+it.url+'" target="_blank" rel="noopener sponsored" aria-label="去蝦皮看商品：'+esc(it.name)+'"></a><div class="card-top"><span class="cat">'+esc(CATS[it.cat])+'</span><span class="right">';
+if(it.flag)html+='<span class="flag">⚠ '+esc(it.flag)+"</span>";
+html+='<span class="save-badge'+(it.warn?" warn":(it.save===null?" none":""))+'">'+esc(it.saveText)+"</span>";
+html+="</span></div>";
+html+='<h3 class="name">'+esc(it.name)+"</h3>";
+html+='<p class="seller">賣場：<strong>'+esc(it.seller)+"</strong></p>";
+html+='<p class="market'+(it.warn?" warn":"")+'">'+esc(it.market)+"</p>";
+html+='<p class="note">'+esc(it.note)+"</p>";
+html+='<div class="price-row"><span class="price"><span class="cur">$</span>'+fmt(it.price)+(it.from?'<span class="from">起</span>':"")+'</span><span class="price-label">'+esc(it.label)+"</span></div>";
+html+='<div class="buy-row"><a class="cta" href="'+it.url+'" target="_blank" rel="noopener sponsored">去蝦皮看商品 →</a>';
+html+='<button type="button" class="muse-buy" aria-label="在 Muse 裡購買 '+esc(it.name)+'" title="在 Muse 裡購買"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg></button></div>';
+a.innerHTML=html;
+frag.appendChild(a);
+var btn=a.querySelector(".muse-buy");
+btn.addEventListener("click",function(){
+if(!(window.museShopping&&window.museShopping.canOpenProduct)){window.open(it.url,"_blank","noopener");}
+});
+if(window.museShopping){
+window.museShopping.bindProduct(btn,{
+type:"browser",
+citation_id:"shopee-20261212-cart-"+(i+1)+"-"+it.cat,
+url:it.url,name:it.name,image_url:null,retailer_name:"蝦皮購物 Shopee",
+price:"NT$"+fmt(it.save&&it.save>0?it.price+it.save:it.price),
+sale_price:"NT$"+fmt(it.price),currency:"TWD"
+});
+}
+});
+grid.replaceChildren(frag);
+}
+var chips=document.querySelectorAll(".chip");
+chips.forEach(function(chip){
+chip.addEventListener("click",function(){
+activeCat=chip.getAttribute("data-cat");
+chips.forEach(function(c){c.setAttribute("aria-pressed",c===chip?"true":"false");});
+render();
+});
+});
+sortSel.addEventListener("change",render);
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="酷澎特價懶人包：每件都跟 momo、PChome、蝦皮等外面賣家同款比價，徽章看跟外面比省多少，不看劃線原價。價格為一般會員折扣後價，不含首購價。" />
+<link rel="icon" href="data:," />
+<title>酷澎特價懶人包</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet" />
+<style>
+button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem;}
+body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));}
+</style>
+<style>
+/* ---------- 色票（深色模式覆寫集中在檔尾） ---------- */
+:root {
+--bg: #fff5f8;
+--dot: rgba(255,92,138,.14);
+--card: #ffffff;
+--ink: #43222f;
+--muted: #7d5a6a;
+--line: #ffd9e4;
+--pink: #ff5c8a;
+--pink-deep: #d81b60;
+--pink-soft: #ffe4ee;
+--pink-shadow: #ffc2d6;
+--mint-bg: #e0f5ef;
+--mint-ink: #0b7a63;
+--amber-bg: #fff3d6;
+--amber-ink: #7a5600;
+--amber-line: #f2cf7e;
+--chip-bg: #ffffff;
+--bad: #c62828;
+--shadow: 0 3px 0 var(--pink-shadow), 0 10px 24px rgba(216,27,96,.08);
+}
+* { box-sizing: border-box;}
+html { -webkit-text-size-adjust: 100%;}
+body {
+margin: 0;
+background-color: var(--bg);
+background-image: radial-gradient(var(--dot) 1.6px, transparent 1.8px);
+background-size: 22px 22px;
+color: var(--ink);
+font-family: "Noto Sans TC", -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+line-height: 1.5;
+}
+.num { font-family: "Baloo 2", "Noto Sans TC", sans-serif; font-variant-numeric: tabular-nums;}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 48px;}
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; border-radius: 6px;}
+@media (prefers-reduced-motion: reduce) {
+.chip, .card, .cta, .muse-buy { transition: none;}
+}
+
+/* ---------- 頁首 ---------- */
+header { padding: 30px 0 6px;}
+.hero { display: flex; align-items: center; gap: 16px; flex-wrap: wrap;}
+.bear { width: 84px; height: 84px; flex: none; filter: drop-shadow(0 4px 0 rgba(216,27,96,.15));}
+@media (prefers-reduced-motion: no-preference) {
+.bear { animation: bob 3.2s ease-in-out infinite; transform-origin: 50% 85%;}
+@keyframes bob { 0%,100% { transform: rotate(-2.5deg);} 50% { transform: rotate(2.5deg) translateY(-3px);}}
+}
+.dateline { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;}
+.date-big {
+font-family: "Baloo 2", sans-serif;
+font-weight: 800; font-size: clamp(48px, 10vw, 76px);
+line-height: .95; letter-spacing:.01em; color: var(--ink);
+}
+.date-big .slash { color: var(--pink);}
+.date-sub { font-weight: 900; font-size: 19px;}
+.date-sub .tag1212 {
+display: inline-block; background: var(--pink); color: #fff;
+font-size: 13px; font-weight: 900; padding: 3px 10px; border-radius: 999px;
+vertical-align: 3px; margin-right: 7px; letter-spacing:.06em;
+transform: rotate(-4deg); box-shadow: 0 2px 0 var(--pink-shadow);
+outline: 2px dashed rgba(255,255,255,.75); outline-offset: -4px;
+}
+.sparkle { color: var(--pink); font-size: 15px;}
+.updated {
+display: inline-flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; margin-top: 12px;
+background: var(--card); border: 2px solid var(--line); border-radius: 999px;
+padding: 6px 14px; font-size: 13.5px; font-weight: 700; color: var(--muted);
+box-shadow: 0 2px 0 var(--pink-shadow);
+}
+.updated strong { color: var(--pink-deep); font-weight: 900; white-space: nowrap;}
+.updated span { white-space: nowrap;}
+.updated-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px;}
+.updated-row .updated { margin-top: 0;}
+.reload-btn {
+appearance: none; border: 2px solid var(--pink); background: var(--pink); color: #fff;
+font: inherit; font-size: 14px; font-weight: 900; line-height: 1;
+padding: 10px 18px; border-radius: 999px; cursor: pointer; min-height: 44px;
+display: inline-flex; align-items: center; gap: 7px;
+box-shadow: 0 3px 0 var(--pink-shadow);
+transition: transform .1s ease, box-shadow .1s ease, opacity .1s ease;
+}
+.reload-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--pink-shadow);}
+.reload-btn[disabled] { opacity: .65; cursor: wait;}
+.reload-btn .reload-icon { font-size: 17px; line-height: 1; display: inline-block;}
+@media (prefers-reduced-motion: no-preference) {
+.reload-btn.is-loading .reload-icon { animation: reload-spin .8s linear infinite;}
+@keyframes reload-spin { to { transform: rotate(360deg);} }
+}
+.lede { color: var(--muted); margin: 12px 0 0; font-size: 15px; max-width: 42em;}
+.lede strong { color: var(--pink-deep);}
+.howto {
+margin-top: 14px; background: var(--card); border: 2px solid var(--line);
+border-radius: 20px; padding: 13px 16px; font-size: 14px; line-height: 1.75;
+box-shadow: var(--shadow);
+}
+.howto strong { font-weight: 900;}
+.howto .k-good { color: var(--mint-ink); font-weight: 900;}
+.howto .k-bad { color: var(--bad); font-weight: 900;}
+.howto .k-unk { color: var(--muted); font-weight: 900;}
+
+/* ---------- 今天還能再省 ---------- */
+.save-more {
+margin-top: 16px; background: var(--card); border: 2px dashed var(--pink);
+border-radius: 24px; padding: 16px 18px 8px; box-shadow: var(--shadow);
+}
+.save-more h2 { margin: 0; font-size: 19px; font-weight: 900;}
+.save-more h2 .sparkle { font-size: 16px;}
+.save-more .sm-intro { margin: 6px 0 4px; color: var(--muted); font-size: 13.5px; line-height: 1.7;}
+.save-more .sm-intro strong { color: var(--pink-deep);}
+.sm-list { list-style: none; margin: 6px 0 0; padding: 0;}
+.sm-list li {
+display: flex; gap: 12px; align-items: flex-start;
+padding: 11px 0; border-top: 1.5px dotted var(--line);
+font-size: 14.5px; line-height: 1.65;
+}
+.sm-tag {
+flex: none; margin-top: 2px; font-size: 12.5px; font-weight: 900; letter-spacing: .04em;
+padding: 3px 11px; border-radius: 999px; background: var(--pink-soft); color: var(--pink-deep);
+white-space: nowrap; transform: rotate(-2deg);
+}
+.sm-list li:nth-child(even) .sm-tag { transform: rotate(2deg); background: var(--mint-bg); color: var(--mint-ink);}
+.sm-list strong { font-weight: 900;}
+.sm-list .sm-note { color: var(--muted); font-size: 13px;}
+
+/* ---------- 篩選工具列 ---------- */
+.toolbar {
+position: sticky; top: 0; z-index: 10;
+background: var(--bg);
+background: color-mix(in srgb, var(--bg) 90%, transparent);
+backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+margin: 18px -16px 0; padding: 10px 16px;
+display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+.chip {
+appearance: none; border: 2px solid var(--line); background: var(--chip-bg);
+color: var(--ink); font: inherit; font-size: 14px; font-weight: 700;
+padding: 7px 14px; border-radius: 999px; cursor: pointer; min-height: 38px;
+transition: transform .12s ease, background .12s ease, border-color .12s ease;
+}
+.chip:active { transform: scale(.96);}
+.chip[aria-pressed="true"] {
+background: var(--pink); color: #fff; border-color: var(--pink);
+box-shadow: 0 3px 0 var(--pink-shadow);
+}
+.toolbar .spacer { flex: 1;}
+.sortbox { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); font-weight: 700;}
+.sortbox select {
+font: inherit; font-size: 14px; font-weight: 700; color: var(--ink);
+background: var(--chip-bg); border: 2px solid var(--line); border-radius: 999px;
+padding: 6px 10px; min-height: 38px;
+}
+
+/* ---------- 商品卡 ---------- */
+.count { color: var(--muted); font-size: 13px; font-weight: 700; margin: 16px 2px 10px;}
+.grid { display: grid; grid-template-columns: 1fr; gap: 16px;}
+@media (min-width: 640px) {.grid { grid-template-columns: repeat(2, 1fr);}}
+@media (min-width: 960px) {.grid { grid-template-columns: repeat(3, 1fr);}}
+.card {
+display: flex; flex-direction: column; gap: 8px;
+background: var(--card); border: 2px solid var(--line); border-radius: 24px;
+padding: 18px; color: inherit; box-shadow: var(--shadow);
+transition: transform .15s ease, border-color .15s ease;
+}
+.card:active { transform: none;}
+.card.is-bad { border-color: #ef9a9a;}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+.card:hover { transform: translateY(-4px) rotate(-.5deg); border-color: var(--pink);}
+.card:nth-child(even):hover { transform: translateY(-4px) rotate(.5deg);}
+}
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px;}
+.cat {
+font-size: 12.5px; font-weight: 900; letter-spacing:.04em;
+padding: 3px 11px; border-radius: 999px; background: var(--pink-soft); color: var(--pink-deep);
+}
+.card[data-cat="3c"] .cat { background: #e2ecff; color: #2b5fc7;}
+.card[data-cat="daily"] .cat { background: #e6f6e3; color: #2e7d32;}
+.card[data-cat="food"] .cat { background: #fff0d9; color: #9a5b00;}
+.card[data-cat="outdoor"] .cat { background: #dff3e4; color: #1e7a46;}
+.card[data-cat="car"] .cat { background: #e4e9ff; color: #3d4fc4;}
+.card[data-cat="home"] .cat { background: #ffe9e0; color: #b34a1f;}
+.card[data-cat="fashion"] .cat { background: #f3e4ff; color: #7b2fbf;}
+.card[data-cat="baby"] .cat { background: #ffe4f1; color: #c2187a;}
+.off {
+font-family: "Baloo 2", sans-serif; font-weight: 800;
+background: var(--pink); color: #fff; font-size: 20px; line-height: 1;
+padding: 7px 12px 6px; border-radius: 999px; letter-spacing:.02em; white-space: nowrap;
+transform: rotate(5deg); box-shadow: 0 3px 0 var(--pink-shadow);
+outline: 2px dashed rgba(255,255,255,.8); outline-offset: -4px;
+}
+.off small { font-size: 13px; font-weight: 700;}
+.off.bad { background: var(--bad); box-shadow: 0 3px 0 #f3b8b8; font-size: 16px;}
+.off.unknown { background: #9a8791; box-shadow: 0 3px 0 #e3d3db; font-size: 15px;}
+.off.same { background: #e8a100; box-shadow: 0 3px 0 #f5dc9e; font-size: 15px;}
+.name { font-size: 16.5px; font-weight: 700; line-height: 1.45; margin: 0;}
+.meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center;}
+.stars { color: #e8a100; font-weight: 700;}
+.ship {
+color: var(--mint-ink); background: var(--mint-bg); font-weight: 700;
+font-size: 12px; padding: 2px 9px; border-radius: 999px;
+}
+.note { font-size: 13.5px; color: var(--muted); margin: 0;}
+.note strong { color: var(--ink);}
+.compare {
+font-size: 13.5px; background: var(--pink-soft); border-radius: 14px;
+padding: 8px 12px; line-height: 1.6;
+}
+.compare b { font-weight: 900;}
+.compare .vs-good { color: var(--mint-ink); font-weight: 900;}
+.compare .vs-bad { color: var(--bad); font-weight: 900;}
+.compare a { color: var(--pink-deep); font-weight: 700; white-space: nowrap;}
+.compare .mnote { color: var(--muted); font-size: 12.5px;}
+.warn {
+font-size: 13px; font-weight: 700; color: var(--amber-ink);
+background: var(--amber-bg); border: 1.5px dashed var(--amber-line);
+border-radius: 14px; padding: 8px 12px; line-height: 1.6; margin: 0;
+}
+.price-row { margin-top: auto; padding-top: 6px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;}
+.price {
+font-family: "Baloo 2", sans-serif; font-weight: 800;
+font-size: 40px; line-height: 1; color: var(--pink-deep); letter-spacing:.01em;
+}
+.price .cur { font-size: 21px; font-weight: 700; margin-right: 1px;}
+.orig-label { color: var(--muted); font-size: 12px; font-weight: 700;}
+.orig { color: var(--muted); text-decoration: line-through; font-size: 15px;}
+.save { color: var(--pink-deep); font-weight: 900; font-size: 13.5px; background: var(--pink-soft); padding: 3px 10px; border-radius: 999px;}
+.save.bad { color: var(--bad); background: #fde8e8;}
+/* 主連結放大直達酷澎；Muse 購買縮成旁邊的小圖示 */
+.cta-row { margin-top: 12px; display: flex; align-items: stretch; gap: 10px;}
+.cta {
+flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
+text-decoration: none; text-align: center; line-height: 1.35;
+background: var(--pink); color: #fff; font-weight: 900; font-size: 17.5px;
+border-radius: 999px; padding: 15px 16px; min-height: 58px;
+box-shadow: 0 4px 0 var(--pink-shadow);
+transition: transform .1s ease, box-shadow .1s ease;
+}
+.cta:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--pink-shadow);}
+.cta.bad { background: #9a8791; box-shadow: 0 4px 0 #e3d3db; font-size: 16px;}
+.cta .arr { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 19px;}
+.muse-buy {
+flex: none; width: 58px; min-height: 58px; border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+background: var(--card); color: var(--pink-deep);
+border: 2px solid var(--line); text-decoration: none;
+box-shadow: 0 4px 0 var(--pink-shadow);
+transition: transform .1s ease, box-shadow .1s ease, border-color .1s ease;
+}
+.muse-buy svg { width: 25px; height: 25px; display: block;}
+.muse-buy:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--pink-shadow);}
+@media (hover: hover) {
+.muse-buy:hover { border-color: var(--pink);}
+}
+.empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; font-weight: 700;}
+
+/* ---------- 頁尾 ---------- */
+footer { margin-top: 28px; color: var(--muted); font-size: 13px; line-height: 1.7;}
+footer .disc {
+border: 2px dashed var(--line); border-radius: 20px; padding: 12px 16px; margin-bottom: 12px;
+color: var(--ink); font-size: 13.5px; background: var(--card);
+}
+
+/* ---------- 深色模式 ---------- */
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #22141d;
+--dot: rgba(255,143,179,.10);
+--card: #2e1c28;
+--ink: #fdeef4;
+--muted: #c9a3b4;
+--line: #4d2c3f;
+--pink: #ff7aa2;
+--pink-deep: #ff8fb3;
+--pink-soft: #472233;
+--pink-shadow: #472233;
+--mint-bg: #123a31;
+--mint-ink: #5fd8bc;
+--amber-bg: #3a2c10;
+--amber-ink: #f0cd72;
+--amber-line: #6b521c;
+--chip-bg: #2e1c28;
+--bad: #ff9d9d;
+--shadow: 0 3px 0 rgba(0,0,0,.35), 0 10px 24px rgba(0,0,0,.25);
+}
+.card[data-cat] .cat { filter: brightness(1.15) saturate(.85);}
+.card.is-bad { border-color: #7a3535;}
+.off.bad { background: #c62828; box-shadow: 0 3px 0 rgba(0,0,0,.35);}
+.off.unknown, .off.same { box-shadow: 0 3px 0 rgba(0,0,0,.35);}
+.save.bad { background: #472222;}
+.cta.bad { box-shadow: 0 4px 0 rgba(0,0,0,.35);}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="hero">
+<svg class="bear" viewBox="0 0 100 100" role="img" aria-label="小熊吉祥物">
+<circle cx="24" cy="26" r="14" fill="#4b3a35"/>
+<circle cx="76" cy="26" r="14" fill="#4b3a35"/>
+<circle cx="24" cy="26" r="7" fill="#ffb3c8"/>
+<circle cx="76" cy="26" r="7" fill="#ffb3c8"/>
+<circle cx="50" cy="54" r="36" fill="#4b3a35"/>
+<ellipse cx="50" cy="66" rx="17" ry="13" fill="#f3e2cf"/>
+<ellipse cx="50" cy="60" rx="6" ry="4.5" fill="#33241f"/>
+<path d="M50 64 q0 5 -6 5 M50 64 q0 5 6 5" stroke="#33241f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<circle cx="36" cy="50" r="3.6" fill="#fff"/>
+<circle cx="64" cy="50" r="3.6" fill="#fff"/>
+<ellipse cx="27" cy="62" rx="6" ry="4" fill="#ff9db8" opacity=".85"/>
+<ellipse cx="73" cy="62" rx="6" ry="4" fill="#ff9db8" opacity=".85"/>
+<path d="M22 84 q28 12 56 0 l-3 10 q-25 9 -50 0 z" fill="#37bfa5"/>
+</svg>
+<div class="dateline">
+<div class="date-big num">12<span class="slash">/</span>12</div>
+<div class="date-sub"><span class="tag1212">雙12</span>酷澎特價懶人包 <span class="sparkle" aria-hidden="true">✿</span></div>
+</div>
+</div>
+<div class="updated-row">
+<p class="updated"><span>🕐 商品更新時間</span><strong data-fill="updated">2026/12/12 18:39</strong><span>酷澎價＋外面比價＋折價券同步查</span></p>
+<button type="button" class="reload-btn" id="reloadBtn"><span class="reload-icon" aria-hidden="true">↻</span><span class="reload-label">重新載入看最新特價</span></button>
+</div>
+<p class="lede">今天查價挑出的 <strong data-fill="total">23 件</strong>，每一件都跟外面（momo、PChome、蝦皮、myfone）同款比過價。卡片價是一般會員的<strong>折扣後價格</strong>，不算首購價、也不算 WOW 加入禮券價；原先只能查到首購價的 10 件已先移出清單。徽章寫的是<strong>跟外面最低價比</strong>省多少，不看酷澎自己劃的原價——原價灌水的會直接標警告。</p>
+<div class="howto">
+<strong>怎麼看：</strong><span class="k-good">粉紅徽章＝比外面便宜</span>，省越多排越前面；<span class="k-bad">紅色徽章＝比外面貴</span>，排最後、先別買（這次抓到 <span data-fill="bad">2</span> 件）；<span class="k-unk">灰色＝外面查無同款</span>，折扣沒辦法驗證（<span data-fill="unknown">6</span> 件）。酷澎公開頁面查不到一般會員全站都能領的全站券，所以卡片價不自行假設券後價；只有商品頁直接顯示券後價的，才會另外標出來。
+</div>
+<section class="save-more" aria-label="今天還能再省">
+<h2>🎟️ 今天還能再省 <span class="sparkle" aria-hidden="true">✿</span></h2>
+<p class="sm-intro">酷澎公開頁面沒有一般會員全站都能領的全站券，券面條件多半要登入或開 App 才看得到。下面是公開查得到的優惠，<strong>都還沒算進卡片價</strong>，符合資格或湊到門檻可以再省一層。</p>
+<ul class="sm-list">
+<li><span class="sm-tag">餐廚券</span><span><strong>餐廚品類滿額領券，最高再折 $200</strong><br><span class="sm-note">滿額門檻未公開，以活動頁為準；領券後能不能用在想買的那件，看商品頁或結帳頁顯示。</span></span></li>
+<li><span class="sm-tag">WOW 閃購</span><span><strong>WOW 會員 12.12 閃購：中午 12:00、晚上 19:00，額外 7 折起</strong><br><span class="sm-note">單一品項折扣上限 $1,000。今晚 19:00 還有一波，不急的可以等那波再比一次價；不是 WOW 會員就沒有這個價，所以沒算進卡片價。</span></span></li>
+<li><span class="sm-tag">銀行優惠</span><span><strong>單筆滿 $2,000 現折 $200</strong>（臺銀 Visa、兆豐 Visa、玉山 Mastercard）<br><span class="sm-note">活動至 12/31，限量，額滿就沒了；刷卡前先確認名額還在。</span></span></li>
+<li><span class="sm-tag">玉山現折</span><span><strong>玉山信用卡火箭速配單筆滿 $5,000 現折 6%，最高折 $1,000</strong><br><span class="sm-note">12/9–12/13，限量、每帳號一次；須直接刷玉山信用卡，不能併用酷澎幣或其他現折，火箭跨境與商城不適用。卡片價未含此現折，湊到 $5,000 再自己算。</span></span></li>
+<li><span class="sm-tag">聯邦現折</span><span><strong>聯邦信用卡火箭速配單筆滿 $3,000 享 95 折，最高折 $1,000</strong><br><span class="sm-note">至 12/31，限量 300 名；卡片價未含此現折，名額以結帳頁為準。</span></span></li>
+<li><span class="sm-tag">免運</span><span><strong>火箭速配滿 $490 免運；WOW 會員不限金額免運</strong><br><span class="sm-note">火箭跨境和賣家配送的免運門檻不一樣，以各商品頁顯示為準。</span></span></li>
+</ul>
+</section>
+</header>
+
+<div class="toolbar" role="group" aria-label="分類篩選">
+<button class="chip" data-cat="all" aria-pressed="true">🧸 全部</button>
+<button class="chip" data-cat="3c" aria-pressed="false">🎧 3C 家電</button>
+<button class="chip" data-cat="daily" aria-pressed="false">🧺 日用生活</button>
+<button class="chip" data-cat="food" aria-pressed="false">🍬 食品保健</button>
+<button class="chip" data-cat="beauty" aria-pressed="false">💄 美妝保養</button>
+<button class="chip" data-cat="outdoor" aria-pressed="false">⛺ 露營戶外</button>
+<button class="chip" data-cat="car" aria-pressed="false">🚗 洗車汽車</button>
+<button class="chip" data-cat="home" aria-pressed="false">🏠 居家廚房</button>
+<button class="chip" data-cat="fashion" aria-pressed="false">👟 服飾配件</button>
+<button class="chip" data-cat="baby" aria-pressed="false">🐾 母嬰寵物</button>
+<button class="chip" id="onlyGood" aria-pressed="false">✅ 只看真便宜</button>
+<span class="spacer"></span>
+<label class="sortbox">排序
+<select id="sort" aria-label="排序方式">
+<option value="real">真便宜程度（vs 外面）</option>
+<option value="saveDesc">比外面省最多 $</option>
+<option value="priceAsc">價格低到高</option>
+<option value="priceDesc">價格高到低</option>
+<option value="rating">評價最高</option>
+</select>
+</label>
+</div>
+
+<p class="count" id="count" aria-live="polite"></p>
+<main class="grid" id="grid"></main>
+
+<footer>
+<div class="disc">分潤揭露：本頁商品連結為酷澎分潤連結，透過連結購買我會獲得分潤，你付的價格不變。</div>
+<p>商品更新時間：<span data-fill="updatedLong">2026 年 12 月 12 日 18:39</span>。卡片價為一般會員的折扣後價格，不含首購價與 WOW 加入禮券價；酷澎公開頁面查不到一般會員全站都能領的全站券，所以不自行假設券後價，只有商品頁直接顯示券後價時才另外標示。外面比價為同一時間查 momo、PChome、蝦皮、myfone 等賣家同款同規格的最低價（入數不同者換算，並在卡片註明）；外面價格也會變動，買之前點「看外面」再確認一次。特價與庫存變動快，實際價格、運費與到貨時間以酷澎商品頁為準；火箭速配滿 $490 免運、WOW 會員不限金額免運，火箭跨境商品到貨約 5 天，跨境與賣家配送的免運門檻見商品頁。</p>
+</footer>
+</div>
+
+<script>
+/* Muse shopping: opens a product's details in the Muse app showing this page.
+   Keep this file unchanged; /opt/muse/assets/artifacts/references/product-cards.md
+   describes its API. Where no Muse app can open the details (a plain browser,
+   a shared copy), product links open the merchant page. */
+(function () {
+  "use strict";
+  if (window.museShopping) return;
+
+  var MAX_PRODUCT_JSON_LENGTH = 16384;
+  var webHostOpensProducts = false;
+  var boundProducts = new WeakMap();
+
+  // The web app announces what it handles once the page loads, so a page in
+  // any other frame never posts a request nobody will answer.
+  if (window.parent !== window) {
+    window.addEventListener("message", function (event) {
+      if (event.source !== window.parent) return;
+      var data = event.data;
+      if (!data || data.type !== "hatch:space:capabilities" || data.version !== 1) return;
+      webHostOpensProducts =
+        Array.isArray(data.capabilities) && data.capabilities.indexOf("open_product") !== -1;
+    });
+  }
+
+  function iosHandler() {
+    var webkit = window.webkit;
+    return (webkit && webkit.messageHandlers && webkit.messageHandlers.hatchSpacesShoppingKit) || null;
+  }
+
+  function androidBridge() {
+    var bridge = window._fwaSpacesShoppingKit;
+    return bridge && typeof bridge.openProduct === "function" ? bridge : null;
+  }
+
+  function canOpenProduct() {
+    return iosHandler() !== null || androidBridge() !== null || webHostOpensProducts;
+  }
+
+  function productJson(product) {
+    if (!product || typeof product !== "object") return null;
+    if (typeof product.name !== "string" || typeof product.url !== "string") return null;
+    if (!/^https?:\/\//i.test(product.url)) return null;
+    // Clients decode the record as a widget card, which needs absolute links.
+    if (product.image_url != null && product.image_url !== "" &&
+        !(typeof product.image_url === "string" && /^https?:\/\//i.test(product.image_url))) {
+      return null;
+    }
+    var json = JSON.stringify(product);
+    return json.length <= MAX_PRODUCT_JSON_LENGTH ? json : null;
+  }
+
+  function openProduct(product) {
+    var json = productJson(product);
+    if (json === null) {
+      return Promise.reject(new DOMException("Not a product card", "DataError"));
+    }
+    var handler = iosHandler();
+    if (handler !== null) {
+      return Promise.resolve(
+        handler.postMessage({ action: "open_product", product: JSON.parse(json) })
+      ).then(function () {});
+    }
+    var bridge = androidBridge();
+    if (bridge !== null) {
+      var result;
+      try {
+        result = bridge.openProduct(String(window.__fbAndroidBridgeAuthToken || ""), json);
+      } catch (error) {
+        result = null;
+      }
+      return result === "ok"
+        ? Promise.resolve()
+        : Promise.reject(new DOMException("Muse could not open the product", "AbortError"));
+    }
+    if (webHostOpensProducts) {
+      window.parent.postMessage(
+        { type: "hatch:space:open-product", version: 1, product: JSON.parse(json) },
+        "*"
+      );
+      return Promise.resolve();
+    }
+    return Promise.reject(new DOMException("No Muse app can open products here", "NotSupportedError"));
+  }
+
+  function bindProduct(element, product) {
+    boundProducts.set(element, product);
+  }
+
+  function boundProductFor(target) {
+    for (var node = target; node && node !== document; node = node.parentNode) {
+      if (boundProducts.has(node)) return { element: node, product: boundProducts.get(node) };
+    }
+    return null;
+  }
+
+  document.addEventListener("click", function (event) {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var bound = boundProductFor(event.target);
+    if (bound === null || !canOpenProduct()) return;
+    event.preventDefault();
+    openProduct(bound.product).catch(function () {
+      window.open(bound.product.url, "_blank", "noopener");
+    });
+  });
+
+  Object.defineProperty(window, "museShopping", {
+    value: Object.freeze({
+      get canOpenProduct() {
+        return canOpenProduct();
+      },
+      openProduct: openProduct,
+      bindProduct: bindProduct
+    })
+  });
+})();
+</script>
+<script>
+(function () {
+"use strict";
+/* ===== 資料區：每小時更新只改這裡（UPDATED + ITEMS）=====
+   price = 一般會員折扣後價（不含首購價、WOW 加入禮券價；無全站券不假設券後價）
+   orig  = 酷澎劃線原價（null = 無）　market = 外面同款最低價（null = 查無同款）
+   頁首總件數、比外面貴/查無同款件數、更新時間都由資料自動算，不用另外改 HTML。 */
+var UPDATED = "2026/12/12 18:39";
+var LPTAG = "AF7924587";
+var CATS = { "3c": "3C 家電", daily: "日用生活", food: "食品保健", beauty: "美妝保養", outdoor: "露營戶外", car: "洗車汽車", home: "居家廚房", fashion: "服飾配件", baby: "母嬰寵物"};
+// 查價、折價券與外面比價：2026-12-12 18:39（商品價延續 18:24 查價，18:39 複查折價券與銀行現折）。price 為一般會員折扣後價格（不含首購價、WOW 加入禮券價；公開頁面無一般會員全站券，不自行假設券後價，只有商品頁直接顯示券後價才標），orig 為酷澎原價，market 為其他賣家同款最低價（null=查無同款）。原清單中只能查到首購價的 10 件已移出。
+var ITEMS = [
+{ name: "Dr.G 黑蝸牛霜 50ml", cat: "beauty", price: 314, orig: 1372, rating: 4.8, reviews: 691, ship: "火箭跨境", note: "2 罐 $612，滿 $690 免運，湊單剛好。", market: 331, seller: "蝦皮賣家", murl: "https://shopee.tw/-dr.g-黑蝸牛霜-50ml-i.1854931764.52717784667?extraParams=%7B%7D", mnote: "海外出貨；另一家 $359", url: "https://www.tw.coupang.com/products/21008633754180?lptag=" + LPTAG},
+{ name: "POLYWELL 寶利威爾 20W 雙孔 PD 快充充電頭（Type-A + Type-C）", cat: "3c", price: 177, orig: 600, rating: 4.8, reviews: 2642, ship: "火箭速配", note: "近期最低價，包包、車上各放一顆不心疼。", market: 237, seller: "momo", murl: "https://www.momoshop.com.tw/product/12954681", mnote: "限時折後價，至 12/14", url: "https://www.tw.coupang.com/products/664635371831461?vendorItemId=491825890557953&lptag=" + LPTAG},
+{ name: "SPORTS RESEARCH 三倍強度 Omega-3 魚油軟膠囊 180 顆", cat: "food", price: 971, orig: 1694, rating: 4.8, reviews: 73248, ship: "火箭跨境・約5天", note: "近期最低價，評價數 7 萬多則。", market: 1750, seller: "蝦皮賣家", murl: "https://shopee.tw/SR-Sports-Research-Alaskan-Omega3%E4%B8%89%E5%80%8D%E5%8A%9F%E6%95%88%E9%AD%9A%E6%B2%B9180%E9%A1%86-i.44283396.20285791506", mnote: "庫存僅 3", url: "https://www.tw.coupang.com/products/SPORTS-RESEARCH-三倍強度Omega-3魚油必需脂肪酸EPA-DHA軟膠囊-21006854281548?itemId=21024019532759&vendorItemId=21004765824657&lptag=" + LPTAG},
+{ name: "Apple AirPods 4 主動式降噪款（台灣公司貨）", cat: "3c", price: 3979, orig: 5990, rating: 4.9, reviews: 1623, ship: "火箭速配・隔日到", note: "myfone 網路限定價 $3,788 比酷澎便宜 $191，先去那邊看。", market: 3788, seller: "myfone", murl: "https://www.myfone.com.tw/mfo/buy/prod/P0000203710457", mnote: "網路限定價；momo $4,390", url: "https://www.tw.coupang.com/products/498271894077443?itemId=498271894011908&lptag=" + LPTAG},
+{ name: "OBgE 自然遮瑕素顏霜 輕盈柔霧版 50g（台灣公司貨）", cat: "beauty", price: 591, orig: 898, rating: 4.8, reviews: 2833, ship: "火箭速配・隔日到", note: "一般會員折扣後價，結帳前再確認有沒有可用券。", market: 636, seller: "momo", murl: "https://www.momoshop.com.tw/product/15276602", mnote: "限時折後價，至 12/14", url: "https://www.tw.coupang.com/products/679149681098806?vendorItemId=679149681131558&lptag=" + LPTAG},
+{ name: "KOBAYASHI 小林製藥 小白兔暖暖包 24 小時 30 片", cat: "daily", price: 225, orig: 288, rating: 4.9, reviews: 7259, ship: "火箭速配・隔日到", note: "日本製，冬天露營、夜衝備著剛好。", market: 299, seller: "momo賣場", murl: "https://www.momoshop.com.tw/TP/TP0006112/goodsDetail/TP00061120000097?entpCode=TP0006112&i_code=TP00061120000097", mnote: "PChome $339", url: "https://www.tw.coupang.com/products/610476320735279?lptag=" + LPTAG},
+{ name: "Apple AirPods Pro 3 藍牙耳機", cat: "3c", price: 6280, orig: 7490, rating: 4.9, reviews: 4235, ship: "火箭速配・隔日到", note: "跟 myfone $6,330 差不多，酷澎略便宜 $50。", market: 6330, seller: "myfone", murl: "https://www.myfone.com.tw/mfo/buy/prod/P0000203744115", mnote: "網路限定價；PChome $6,599", url: "https://www.tw.coupang.com/products/595388956377089?itemId=595388956327937&lptag=" + LPTAG},
+{ name: "白蘭含熊寶貝馨香超濃縮洗衣精 質感小蒼蘭 2.5kg × 6 桶", cat: "daily", price: 777, orig: 894, rating: 4.8, reviews: 1103, ship: "火箭速配・隔日到", note: "30 天最低價，一桶約 $130。", market: 1014, seller: "momo換算", murl: "https://www.momoshop.com.tw/product/13178743?Area=search&mdiv=403&oid=1_26&cid=index&kw=SNUGGLE&ecTagNos=", mnote: "外面單瓶 $169 × 6 換算", url: "https://www.tw.coupang.com/products/255854662074401?vendorItemId=263101693788161&lptag=" + LPTAG},
+{ name: "倍潔雅抽取式衛生紙 150 抽 14 包 × 8 袋", cat: "daily", price: 1023, orig: 1224, rating: 4.9, reviews: 60439, ship: "火箭速配・隔日到", note: "每抽約 $0.061，囤貨價。", market: 1211, seller: "PChome換算", murl: "https://24h.pchome.com.tw/prod/DAAG4E-A900A8NSK", mnote: "60 包 $649 換算 112 包", url: "https://www.tw.coupang.com/products/271775598329862?vendorItemId=271776646938625&lptag=" + LPTAG},
+{ name: "Coca-Cola 可口可樂 250ml × 24 罐", cat: "food", price: 216, orig: 238, rating: 4.9, reviews: 43297, ship: "火箭速配・隔日到", note: "一罐 $9，冰箱補貨。", market: 239, seller: "momo", murl: "https://www.momoshop.com.tw/goods/GoodsDetail.jsp?i_code=5327666&cid=recitri&oid=BfM&ctype=B&recomd_id=rgc-58j3_normal_1718950584_9973297", mnote: "單箱價；買 3 箱平均 $203", url: "https://www.tw.coupang.com/products/258457538084870?vendorItemId=258458523779073&lptag=" + LPTAG},
+{ name: "TESCOM 大風量負離子吹風機 1500W 可摺疊 TID292TW", cat: "3c", price: 400, orig: 419, rating: 4.8, reviews: 2385, ship: "火箭速配・隔日到", note: "外面 momo、PChome 都 $459，酷澎便宜 $59。", market: 459, seller: "momo／PChome", murl: "https://www.momoshop.com.tw/product/14707524", mnote: "兩家同價 $459", url: "https://www.tw.coupang.com/products/268229456920587?itemId=268229456920588&lptag=" + LPTAG},
+{ name: "黑松 FIN 補給飲料 300ml × 24 入", cat: "food", price: 162, orig: null, rating: 4.9, reviews: 55494, ship: "火箭速配・隔日到", note: "近期最低價，一瓶不到 $7。", market: 165, seller: "momo", murl: "https://www.momoshop.com.tw/product/4081598?str_category_code=2000300618&mdiv=2000300618-bt_9_002_01&ctype=B&Area=DgrpCategory", mnote: "限時折後價", url: "https://www.tw.coupang.com/products/159902047649792?lptag=" + LPTAG},
+{ name: "小木馬輕便秒收露營椅 高背月亮椅 附收納袋", cat: "outdoor", price: 236, orig: null, rating: 4.6, reviews: 200, ship: "火箭速配・隔日到", note: "兩百多塊的月亮椅，備用椅或新手入門都行。", market: null, seller: "", murl: "", mnote: "外面查無同款，折扣無從驗證", url: "https://www.tw.coupang.com/products/683533877919792?lptag=" + LPTAG},
+{ name: "Labocosmetica Puripika 2.0 汽車洗車精 1L", cat: "car", price: 867, orig: null, rating: 4.8, reviews: 350, ship: "火箭跨境", note: "義大利 Labocosmetica，自己調濃度不用看洗車場臉色。", market: null, seller: "", murl: "", mnote: "台灣其他賣家查無此款，折扣無從驗證", url: "https://www.tw.coupang.com/products/21006965228061?vendorItemId=21084147570272&lptag=" + LPTAG},
+{ name: "AIVK 無線手持車用吸塵器 吸吹一體 4 合 1", cat: "car", price: 359, orig: 1399, rating: 4.7, reviews: 34, ship: "賣家配送", note: "評價還少（34 則），入手前先看評價內容。", market: null, seller: "", murl: "", mnote: "同規格無法確認（外面候選 $399 起），折扣無從驗證", url: "https://www.tw.coupang.com/products/688445802283017?itemId=688445802184715&vendorItemId=688445802266630&lptag=" + LPTAG},
+{ name: "雙開門折疊收納櫃 透明色", cat: "home", price: 161, orig: 499, rating: 4.6, reviews: 337, ship: "火箭速配", note: "磁吸折疊收納，露營裝備、雜物都好塞。", market: 236, seller: "蝦皮優選", murl: "https://mall.shopee.tw/%E5%85%8D%E9%81%8B%F0%9F%94%A5%E3%80%90%E7%8F%BE%E8%B2%A8%E9%9A%94%E6%97%A5%E5%88%B0%EF%BD%9C%E5%8F%B0%E7%81%A3%E5%85%AC%E5%8F%B8%E3%80%91%E9%9B%99%E9%96%8B%E9%96%8B%E6%94%B6%E7%B4%8D%E6%AB%83-%E6%8A%98%E7%96%8A%E6%94%B6%E7%B4%8D%E6%AB%83-%E6%8A%98%E7%96%8A%E6%94%B6%E7%B4%8D%E7%AE%B1-%E4%B8%89-%E5%9B%9B-%E4%BA%94%E5%B1%A4%E6%94%B6%E7%B4%8D%E7%AE%B1-%E6%94%B6%E7%B4%8D%E6%AB%83-%E6%94%B6%E7%B4%8D%E7%AE%B1-%E8%A1%A3%E7%89%A9%E6%94%B6%E7%B4%8D%E6%AB%83-%E7%8E%A9%E5%85%B7-i.244636887.26953322082", mnote: "單層小號透明款；酷澎規格未標，僅供參考", url: "https://www.tw.coupang.com/products/471819517657090?itemId=471819509284872&vendorItemId=471819509252103&lptag=" + LPTAG},
+{ name: "AKIII CLASSIC 緩震旋鈕運動鞋 AKAMAUW04", cat: "fashion", price: 806, orig: 1613, rating: 4.5, reviews: 1596, ship: "火箭速配", note: "韓系旋鈕鞋直接半價，尺寸先確認。", market: null, seller: "", murl: "", mnote: "外面查無同款，折扣無從驗證", url: "https://www.tw.coupang.com/products/572773755699201?vendorItemId=573455929868288&lptag=" + LPTAG},
+{ name: "IAMCAP 基礎素色棒球帽", cat: "fashion", price: 72, orig: 392, rating: 4.6, reviews: 8767, ship: "火箭速配", note: "72 塊的素色帽，評價 8 千多則，湊免運神器。", market: null, seller: "", murl: "", mnote: "外面查無可靠同款，折扣無從驗證", url: "https://www.tw.coupang.com/products/572773931843587?lptag=" + LPTAG},
+{ name: "peeps Advance 後背包", cat: "fashion", price: 849, orig: 1312, rating: 4.8, reviews: 739, ship: "火箭速配", note: "蝦皮有賣家賣 $499（庫存僅 1），酷澎這個價不推。", market: 499, seller: "蝦皮賣家", murl: "https://shopee.tw/product/8897058/25665903498", mnote: "單一賣家、庫存僅 1", url: "https://www.tw.coupang.com/products/peeps-Advance-%E5%BE%8C%E8%83%8C%E5%8C%85-585642601791497?vendorItemId=585642601775107&lptag=" + LPTAG},
+{ name: "NIKE 女款 Air Force 1 '07 經典白鞋 DD8959-100", cat: "fashion", price: 1999, orig: 2400, rating: 4.8, reviews: 134, ship: "火箭速配", note: "經典小白鞋破 2 千，尺寸以頁面為準。", market: 2394, seller: "momo", murl: "https://www.momoshop.com.tw/product/13494536", mnote: "限時折後價；PChome $2,652", url: "https://www.tw.coupang.com/products/578019122921472?vendorItemId=578019114582016&lptag=" + LPTAG},
+{ name: "Pampers 幫寶適 清新幫黏貼型紙尿褲 XL 38 片", cat: "baby", price: 298, orig: 398, rating: 4.9, reviews: 2911, ship: "火箭速配", note: "原廠公司貨，尿布囤貨價。", market: 329, seller: "蝦皮賣家", murl: "https://shopee.tw/《2026年中慶》幫寶適-新版清新幫黏貼L46-XL38-每包-329起～-i.935140810.18472245599", mnote: "momo 大樹 4 包約 $350/包", url: "https://www.tw.coupang.com/products/575889758732290?vendorItemId=575889758666753&lptag=" + LPTAG},
+{ name: "GOO.N 大王 迪士尼公主紙尿褲 XL 76 片", cat: "baby", price: 474, orig: 678, rating: 4.8, reviews: 235, ship: "火箭速配", note: "台灣公司貨，一片約 $6.2。", market: 650, seller: "蝦皮直營換算", murl: "https://shopee.tw/〖蝦皮直營〗大王-GOO.N-迪士尼吸收褲-公主系列_褲型M-XL-尿布-i.50662979.55750901717", mnote: "38 片 $325 × 2 換算", url: "https://www.tw.coupang.com/products/579530670456833?vendorItemId=681300578811977&lptag=" + LPTAG},
+{ name: "comet 柔軟睡袋 190×75cm 淺褐色", cat: "outdoor", price: 198, orig: 525, rating: 4.6, reviews: 1146, ship: "火箭速配", note: "入門睡袋不到兩百，車宿、客用都行。", market: null, seller: "", murl: "", mnote: "外面查無同款，折扣無從驗證", url: "https://www.tw.coupang.com/products/687833064718376?itemId=572737089142787&vendorItemId=572737089093632&lptag=" + LPTAG}
+];
+
+/* ===== 邏輯區：更新資料不用動這裡 ===== */
+const grid = document.getElementById("grid");
+const countEl = document.getElementById("count");
+const sortSel = document.getElementById("sort");
+const toolbar = document.querySelector(".toolbar");
+let activeCat = "all";
+let onlyGood = false;
+
+const nf = new Intl.NumberFormat("zh-TW");
+const fmt = (n) => nf.format(n);
+// 資料來自外部查價，塞進 HTML 前一律跳脫，避免品名/連結含特殊字元弄壞版面
+const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
+
+// 每件的比價結論只算一次，排序、徽章、警告共用
+// diff > 0 才叫真便宜；verdict: good / same（差 <3%）/ unknown（查無同款）/ bad（比外面貴）
+const items = ITEMS.map((it, idx) => {
+  const diff = it.market ? it.market - it.price : null;
+  const verdict = !it.market ? "unknown"
+    : it.price > it.market ? "bad"
+    : diff / it.market < 0.03 ? "same" : "good";
+  const tier = verdict === "bad" ? 2 : verdict === "unknown" ? 1 : 0;
+  return Object.assign({}, it, { idx, diff, verdict, tier });
+});
+const GOOD_COUNT = items.filter((it) => it.diff > 0).length;
+
+// 頁首/頁尾的件數與時間由資料填入（HTML 內是同值的靜態備援）
+(function fillStatic() {
+  const fills = {
+    total: items.length + " 件",
+    bad: items.filter((it) => it.verdict === "bad").length,
+    unknown: items.filter((it) => it.verdict === "unknown").length,
+    updated: UPDATED,
+    updatedLong: UPDATED.replace(/^(\d+)\/(\d+)\/(\d+) /, "$1 年 $2 月 $3 日 ")
+  };
+  document.querySelectorAll("[data-fill]").forEach((el) => {
+    const v = fills[el.dataset.fill];
+    if (v !== undefined) el.textContent = v;
+  });
+})();
+
+const SORTERS = {
+  // 真便宜（vs 外面）排前面，查無同款居中，比外面貴排最後
+  real: (a, b) => a.tier - b.tier ||
+    (a.market ? a.price / a.market - b.price / b.market : a.price - b.price),
+  saveDesc: (a, b) => (a.diff === null) - (b.diff === null) ||
+    (b.diff || 0) - (a.diff || 0) || a.price - b.price,
+  priceAsc: (a, b) => a.price - b.price,
+  priceDesc: (a, b) => b.price - a.price,
+  rating: (a, b) => b.rating - a.rating || b.reviews - a.reviews
+};
+const sorted = (list, mode) => list.slice().sort(SORTERS[mode] || SORTERS.real);
+
+function badgeHtml(it) {
+  if (it.verdict === "unknown") return '<span class="off unknown">查無同款</span>';
+  if (it.verdict === "bad") return `<span class="off bad num">比外面貴 $${fmt(-it.diff)}</span>`;
+  if (it.verdict === "same") return '<span class="off same">跟外面差不多</span>';
+  return `<span class="off num">比外面省 ${Math.round(it.diff / it.market * 100)}<small>%</small></span>`;
+}
+
+function compareHtml(it) {
+  const link = it.murl
+    ? ` <a href="${esc(it.murl)}" target="_blank" rel="noopener">看外面 ↗</a>` : "";
+  const note = it.mnote ? `<br><span class="mnote">${esc(it.mnote)}</span>` : "";
+  if (it.verdict === "unknown") {
+    return `<div class="compare">🔍 <b>外面比價：查無同款</b>${link}${note}</div>`;
+  }
+  const vs = it.verdict === "bad"
+    ? `<span class="vs-bad">酷澎貴 $${fmt(-it.diff)}</span>`
+    : `<span class="vs-good">酷澎省 $${fmt(it.diff)}</span>`;
+  return `<div class="compare">🔍 外面最低 <b class="num">$${fmt(it.market)}</b>（${esc(it.seller)}）→ ${vs}${link}${note}</div>`;
+}
+
+function warnHtml(it) {
+  if (!it.orig) return "";
+  const off = Math.round(it.price / it.orig * 100) / 10; // 劃線折數，如 2.3 折
+  if (it.market && it.orig >= it.market * 1.4) {
+    return `<p class="warn">⚠ 原價灌水：劃線原價 $${fmt(it.orig)} 是外面售價的 ` +
+      `${(it.orig / it.market).toFixed(1)} 倍，${off} 折是假的，實際只比外面` +
+      `${it.price > it.market ? "還貴" : "便宜一點"}。</p>`;
+  }
+  if (!it.market && it.orig / it.price >= 2.5) {
+    return `<p class="warn">⚠ 劃線原價 $${fmt(it.orig)}、${off} 折看起來很漂亮，` +
+      `但外面查無同款可以驗證，先看評價再下單。</p>`;
+  }
+  return "";
+}
+
+function cardHtml(it) {
+  const bad = it.verdict === "bad";
+  const ctaText = bad ? "⚠ 外面比較便宜，先比價再買"
+    : it.verdict === "unknown" ? "♡ 去酷澎看（折扣未驗證）" : "♡ 去酷澎看";
+  const orig = it.orig
+    ? `<span class="orig-label">酷澎原價</span><span class="orig num">$${fmt(it.orig)}</span>` : "";
+  const save = it.diff > 0 ? `<span class="save">比外面省 $${fmt(it.diff)}</span>`
+    : it.diff < 0 ? `<span class="save bad">比外面貴 $${fmt(-it.diff)}</span>` : "";
+  return `<div class="card${bad ? " is-bad" : ""}" data-cat="${it.cat}">` +
+    `<div class="card-top"><span class="cat">${CATS[it.cat]}</span>${badgeHtml(it)}</div>` +
+    `<h3 class="name">${esc(it.name)}</h3>` +
+    `<div class="meta"><span class="stars">★ ${it.rating.toFixed(1)}</span>` +
+    `<span>${fmt(it.reviews)} 則評價</span><span class="ship">${esc(it.ship)}</span></div>` +
+    `<p class="note">${esc(it.note)}</p>` +
+    compareHtml(it) + warnHtml(it) +
+    `<div class="price-row"><span class="price"><span class="cur">$</span>${fmt(it.price)}</span>${orig}${save}</div>` +
+    // 大按鈕是分潤連結、直達酷澎商品頁（不綁 Muse）；Muse 購買只綁旁邊的小圖示
+    `<div class="cta-row">` +
+    `<a class="cta${bad ? " bad" : ""}" href="${esc(it.url)}" ` +
+    `target="_blank" rel="noopener sponsored">${ctaText} <span class="arr">→</span></a>` +
+    `<a class="muse-buy" data-idx="${it.idx}" href="${esc(it.url)}" target="_blank" ` +
+    `rel="noopener sponsored" aria-label="使用 Muse 購買：${esc(it.name)}" title="使用 Muse 購買">` +
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ` +
+    `stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
+    `<path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/>` +
+    `<path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg></a></div></div>`;
+}
+
+function render() {
+  const list = sorted(items.filter((it) =>
+    (activeCat === "all" || it.cat === activeCat) && (!onlyGood || it.diff > 0)
+  ), sortSel.value);
+  countEl.textContent =
+    `共 ${list.length} 件・商品更新 ${UPDATED}・${GOOD_COUNT} 件已驗證比外面便宜`;
+  // 整批組好字串一次寫入，避免逐張 append 觸發多次排版
+  grid.innerHTML = list.length ? list.map(cardHtml).join("")
+    : '<p class="empty">這個分類今天沒有驗證過的真便宜，明天再看。</p>';
+  if (window.museShopping) {
+    // 只有小圖示綁 Muse 商品頁；大按鈕維持直達酷澎分潤連結
+    grid.querySelectorAll(".muse-buy").forEach((a) => {
+      const it = items[Number(a.dataset.idx)];
+      window.museShopping.bindProduct(a, {
+        type: "browser",
+        citation_id: "coupang-1212-" + (it.idx + 1) + "-" + it.cat,
+        url: it.url,
+        name: it.name,
+        image_url: null,
+        retailer_name: "Coupang 酷澎",
+        price: "NT$" + fmt(it.orig || it.price),
+        sale_price: it.orig ? "NT$" + fmt(it.price) : undefined,
+        currency: "TWD"
+      });
+    });
+  }
+}
+
+// 篩選按鈕用事件委派，之後新增分類不用再綁監聽器
+toolbar.addEventListener("click", (e) => {
+  const btn = e.target.closest("button.chip");
+  if (!btn) return;
+  if (btn.id === "onlyGood") {
+    onlyGood = !onlyGood;
+    btn.setAttribute("aria-pressed", String(onlyGood));
+  } else {
+    activeCat = btn.dataset.cat;
+    toolbar.querySelectorAll(".chip[data-cat]").forEach((c) =>
+      c.setAttribute("aria-pressed", String(c === btn)));
+  }
+  render();
+});
+sortSel.addEventListener("change", render);
+render();
+
+// 重新載入：拿到每小時更新的最新一版
+const reloadBtn = document.getElementById("reloadBtn");
+if (reloadBtn) {
+  reloadBtn.addEventListener("click", () => {
+    reloadBtn.disabled = true;
+    reloadBtn.classList.add("is-loading");
+    const label = reloadBtn.querySelector(".reload-label");
+    if (label) label.textContent = "載入中…";
+    window.location.reload();
+  });
+}
+
+})();
+</script>
+</body>
+</html>
