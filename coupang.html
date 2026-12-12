@@ -335,7 +335,7 @@ color: var(--ink); font-size: 13.5px; background: var(--card);
 </div>
 </div>
 <div class="updated-row">
-<p class="updated"><span>🕐 商品更新時間：</span><strong data-fill="updated">2026/12/13 00:41</strong><span>（台北時間）</span><span>一般會員價・未含券</span></p>
+<p class="updated"><span>🕐 商品更新時間：</span><strong data-fill="updated">2026/12/13 01:11</strong><span>（台北時間）</span><span>一般會員價・未含券</span></p>
 <button type="button" class="reload-btn" id="reloadBtn"><span class="reload-icon" aria-hidden="true">↻</span><span class="reload-label">重新載入看最新特價</span></button>
 </div>
 <p class="lede">2026/12/13 查價挑出的 <strong data-fill="total">35 件</strong>、8 個分類，卡片價皆為<strong>一般會員價</strong>，已排除首購價、首購券、WOW 加入禮與 WOW 會員價。未查到一般會員通用券，<strong>價格未含券</strong>，不自行計算券後價。排序依「市價參考－酷澎價」的實際省額由高到低，不看劃線原價。</p>
@@ -381,7 +381,7 @@ color: var(--ink); font-size: 13.5px; background: var(--card);
 
 <footer>
 <div class="disc">分潤揭露：本頁商品連結為酷澎分潤連結，透過連結購買我會獲得分潤，你付的價格不變。</div>
-<p>查價日期：<span data-fill="updatedLong">2026 年 12 月 13 日 00:41</span>（台北時間）。卡片價為一般會員價，已排除首購價、首購券、WOW 加入禮與 WOW 會員價；未查到一般會員通用券，價格未含券。「今天還能再省」的信用卡優惠為付款優惠，未折入卡片價格，是否適用以結帳頁為準。一般會員火箭速配滿 NT$490 免運；市集賣家商品運費另計。市價參考為外面同款價格，換算者已在卡片註明方式，外面價格也會變動。實際價格、規格、運費與庫存以酷澎商品頁為準，價格以商品頁為準。</p>
+<p>查價日期：<span data-fill="updatedLong">2026 年 12 月 13 日 01:11</span>（台北時間）。卡片價為一般會員價，已排除首購價、首購券、WOW 加入禮與 WOW 會員價；未查到一般會員通用券，價格未含券。「今天還能再省」的信用卡優惠為付款優惠，未折入卡片價格，是否適用以結帳頁為準。一般會員火箭速配滿 NT$490 免運；市集賣家商品運費另計。市價參考為外面同款價格，換算者已在卡片註明方式，外面價格也會變動。實際價格、規格、運費與庫存以酷澎商品頁為準，價格以商品頁為準。</p>
 </footer>
 </div>
 
@@ -510,10 +510,10 @@ color: var(--ink); font-size: 13.5px; background: var(--card);
    price = 一般會員折扣後價（不含首購價、WOW 加入禮券價；無全站券不假設券後價）
    orig  = 酷澎劃線原價（null = 無）　market = 外面同款最低價（null = 查無同款）
    頁首總件數、比外面貴/查無同款件數、更新時間都由資料自動算，不用另外改 HTML。 */
-var UPDATED = "2026/12/13 00:41";
+var UPDATED = "2026/12/13 01:11";
 var LPTAG = "AF7924587";
 var CATS = { beauty: "美妝保養", food: "食品飲料", daily: "生活日用", "3c": "3C家電", health: "保健", car: "汽車用品/洗車", outdoor: "露營戶外", baby: "母嬰寵物"};
-// 查價：2026-12-13 00:36–00:41（台北時間）。price 為一般會員價（排除首購價、首購券、WOW 加入禮與 WOW 會員價；未查到一般會員通用券，價格未含券），market 為市價參考（null=查無可靠同款，折扣未驗證）。
+// 查價：2026-12-13 01:06–01:11（台北時間）。price 為一般會員價（排除首購價、首購券、WOW 加入禮與 WOW 會員價；未查到一般會員通用券，價格未含券），market 為市價參考（null=查無可靠同款，折扣未驗證）。
 var ITEMS = [
 {"name": "Biore 蜜妮 高防曬乳液 SPF48 PA+++ 50ml×3瓶", "cat": "beauty", "price": 207, "market": 327, "seller": "PChome", "murl": "https://24h.pchome.com.tw/prod/DDABC5-A900ITA2M", "mnote": "換算：PChome 單瓶 $109 × 3", "note": "", "url": "https://www.tw.coupang.com/products/276586221764615?itemId=276584208482317&vendorItemId=276585261285378&lptag=" + LPTAG},
 {"name": "ANESSA 安耐曬 金鑽高效防曬露 NA 5X版 SPF50+ PA++++ 60ml", "cat": "beauty", "price": 379, "market": 450, "seller": "PChome", "murl": "", "mnote": "", "note": "", "url": "https://www.tw.coupang.com/products/465719808475138?itemId=465719808458753&vendorItemId=465719808475136&lptag=" + LPTAG},
@@ -533,7 +533,7 @@ var ITEMS = [
 {"name": "THOMSON 氣炸鍋 TM-SAT28A 2L", "cat": "3c", "price": 827, "market": 899, "seller": "PChome", "murl": "https://24h.pchome.com.tw/prod/DMAGQB-A900I9NZU", "mnote": "", "note": "", "url": "https://www.tw.coupang.com/products/712084253687864?itemId=712084253605945&vendorItemId=712084253687848&lptag=" + LPTAG},
 {"name": "SAMPO 聲寶氣炸鍋 KZ-WA06K 6L", "cat": "3c", "price": 1833, "market": 1852, "seller": "PChome", "murl": "https://24h.pchome.com.tw/prod/DMAG5E-A900I7BSN", "mnote": "", "note": "", "url": "https://www.tw.coupang.com/products/500892063219713?itemId=500892063137794&vendorItemId=500892059009044&lptag=" + LPTAG},
 {"name": "Fujitek 富士電通氣炸鍋 FTD-A31", "cat": "3c", "price": 1056, "market": 1580, "seller": "PChome", "murl": "https://24h.pchome.com.tw/prod/DMAGOA-A900HTINA", "mnote": "", "note": "", "url": "https://www.tw.coupang.com/products/499742844829698?itemId=499742844895233&vendorItemId=499742840684547&lptag=" + LPTAG},
-{"name": "SPORTS RESEARCH 三倍強度 Omega-3 魚油軟膠囊 180顆", "cat": "health", "price": 971, "market": 1750, "seller": "蝦皮賣家", "murl": "https://shopee.tw/SR-Sports-Research-Alaskan-Omega3%E4%B8%89%E5%80%8D%E5%8A%9F%E6%95%88%E9%AD%9A%E6%B2%B9180%E9%A1%86-i.44283396.20285791506", "mnote": "", "note": "特價折扣剩約 6 小時（12/13 凌晨查價時）", "url": "https://www.tw.coupang.com/products/21006854281548?itemId=21024019532759&vendorItemId=21004765824657&lptag=" + LPTAG},
+{"name": "SPORTS RESEARCH 三倍強度 Omega-3 魚油軟膠囊 180顆", "cat": "health", "price": 971, "market": 1750, "seller": "蝦皮賣家", "murl": "https://shopee.tw/SR-Sports-Research-Alaskan-Omega3%E4%B8%89%E5%80%8D%E5%8A%9F%E6%95%88%E9%AD%9A%E6%B2%B9180%E9%A1%86-i.44283396.20285791506", "mnote": "", "note": "特價折扣剩約 5 小時（12/13 01:08 查價時）", "url": "https://www.tw.coupang.com/products/21006854281548?itemId=21024019532759&vendorItemId=21004765824657&lptag=" + LPTAG},
 {"name": "達摩本草 EX 高濃度 rTG 92% Omega-3 深海魚油 450mg 120顆", "cat": "health", "price": 630, "market": 1190, "seller": "PChome單盒", "murl": "https://24h.pchome.com.tw/prod/DFAP0W-A900HSAWY", "mnote": "外站 6 盒組均 $665/盒", "note": "", "url": "https://www.tw.coupang.com/products/212061422338058?itemId=212060692496394&vendorItemId=212062076633090&lptag=" + LPTAG},
 {"name": "義美生醫魚油 90顆", "cat": "health", "price": 729, "market": 900, "seller": "蝦皮直營", "murl": "https://shopee.tw/product/50662979/46707362454", "mnote": "", "note": "", "url": "https://www.tw.coupang.com/products/689999657697302?itemId=689999657680919&vendorItemId=689999657697290&lptag=" + LPTAG},
 {"name": "Sinphar 杏輝醫藥高優質魚油軟膠囊 1100mg 200顆×3盒", "cat": "health", "price": 999, "market": 4170, "seller": "PChome換算", "murl": "https://24h.pchome.com.tw/prod/DFAP0W-A900JDFPZ", "mnote": "換算：PChome 200粒×2盒 $2,780 換算 3 盒；價差異常大，請以商品頁規格與價格為準", "note": "", "url": "https://www.tw.coupang.com/products/472901346115588?itemId=588146819432469&vendorItemId=588146819448845&lptag=" + LPTAG},
@@ -549,7 +549,7 @@ var ITEMS = [
 {"name": "Blackdog 黑狗浮月高背月亮椅 夜幕黑", "cat": "outdoor", "price": 680, "market": null, "seller": "", "murl": "", "mnote": "查無可靠同款，折扣未驗證", "note": "", "url": "https://www.tw.coupang.com/products/674761314959399?itemId=674761315057706&vendorItemId=674761314942993&lptag=" + LPTAG},
 {"name": "Pampers 幫寶適日本境內版黏貼型尿布 M 168片", "cat": "baby", "price": 938, "market": null, "seller": "", "murl": "", "mnote": "外站同片數價格待確認，折扣未驗證（每片約 $5.58）", "note": "", "url": "https://www.tw.coupang.com/products/351866848264193?itemId=618635550539798&vendorItemId=618635546460294&lptag=" + LPTAG},
 {"name": "GOO.N 大王日本境內版 SJ柔觸肌黏貼型尿布 M 208片", "cat": "baby", "price": 998, "market": 1436, "seller": "蝦皮直營換算", "murl": "https://shopee.tw/product/50662979/47460864380", "mnote": "換算：蝦皮直營 M 52片 $359 換算 208 片；一般會員價，WOW 券價 $698 未計入", "note": "", "url": "https://www.tw.coupang.com/products/666479540060266?itemId=546917196988419&vendorItemId=546917197004801&lptag=" + LPTAG},
-{"name": "ARM&HAMMER 鐵鎚超凝結貓砂 6.35kg 清香味", "cat": "baby", "price": 367, "market": null, "seller": "", "murl": "", "mnote": "查無同規格，折扣未驗證", "note": "本輪查價時商品頁暫無法開啟，此為 22:14 查價，購買前請確認；特價折扣剩約 6 小時（12/13 凌晨查價時）", "url": "https://www.tw.coupang.com/products/664689461575683?itemId=156165098946564&vendorItemId=156165098946563&lptag=" + LPTAG}
+{"name": "ARM&HAMMER 鐵鎚超凝結貓砂 6.35kg 清香味", "cat": "baby", "price": 367, "market": null, "seller": "", "murl": "", "mnote": "查無同規格，折扣未驗證", "note": "特價折扣剩約 5 小時（12/13 01:10 查價時）", "url": "https://www.tw.coupang.com/products/664689461575683?itemId=156165098946564&vendorItemId=156165098946563&lptag=" + LPTAG}
 ];
 
 /* ===== 邏輯區：更新資料不用動這裡 ===== */
