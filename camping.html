@@ -91,5 +91,16 @@ footer a{color:var(--pink-deep)}
 <p><a href="index.html">← 回特價懶人包入口</a></p>
 </footer>
 </div>
+<script>
+document.querySelectorAll('a[href*="s.shopee.tw"]').forEach(function(a){
+ a.addEventListener('click',function(e){
+  if(/Android/i.test(navigator.userAgent)){
+   e.preventDefault();
+   var url=a.href.replace('https://','');
+   location.href='intent://'+url+'#Intent;scheme=https;package=com.shopee.tw;S.browser_fallback_url='+encodeURIComponent(a.href)+';end';
+  }
+ });
+});
+</script>
 </body>
 </html>
