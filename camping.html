@@ -45,7 +45,7 @@ footer a{color:var(--pink-deep)}
 <script>
 (function(){
  var ua=navigator.userAgent;
- if(/Instagram|Threads|FBAN|FBAV/i.test(ua)){
+ if(/Android/i.test(ua)){
   var b=document.getElementById('extbar'); b.style.display='block';
   b.onclick=function(){
    if(/Android/i.test(ua)){ location.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end'; }
